@@ -405,3 +405,6 @@ html.theme-ohto[data-palette] .glass,html.theme-ohto[data-palette] .glass-pill,h
 
 .hero-cv{display:flex;gap:18px}
 @media (max-width:600px){.hero-cv{gap:12px}}
+
+.repo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.repo-card .repo-actions .glass-btn{margin-top:0;gap:14px}
