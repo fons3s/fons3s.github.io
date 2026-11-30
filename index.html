@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1124">
+  <meta name="description" content="Guilherme Fonseca — automação de processos, suporte a sistemas e análise de dados. Conheça minha experiência e projetos.">
+  <title>Guilherme Fonseca | Automação, sistemas e dados</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
+  <link rel="preload" href="assets/fonts/portfolio-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="code-viewer.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+<script>try{if(localStorage.getItem('gf-theme')==='light')document.body.classList.add('light')}catch{}</script>
+<a class="skip" href="#main" data-t="skip">Ir para o conteúdo</a>
+<header class="header">
+  <a class="wordmark" href="#home" aria-label="Guilherme Fonseca, início"><svg class="brand-symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h24v6H10v6h13v6H10v6H4V4Z" fill="currentColor"/><rect x="25" y="16" width="3" height="6" fill="currentColor"/></svg><span class="brand-name">FONSECA</span></a>
+  <nav class="nav glass-pill" aria-label="Navegação principal" id="nav"><a href="#ohto" data-t="navOhto">OHTO</a><a href="#work" data-t="navWork">Projetos</a><a href="#codigo" data-t="navCode">Código aberto</a><a href="#escritorio" data-t="navOffice">Agentes</a><a href="#about" data-t="navAbout">Sobre</a><a href="#contact" data-t="navContact">Contato</a></nav>
+  <div class="controls"><button id="motion-toggle" class="motion-toggle" aria-pressed="false" data-t="pauseMotion">Pausar movimento</button><button id="lang" aria-label="Switch to English">EN</button><button id="theme" aria-label="Ativar tema claro" title="Tema">◐</button><button id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button><a class="header-cta" href="#contact"><span data-t="headerCta">Vamos conversar</span><span aria-hidden="true">›</span></a></div>
+</header>
+<main id="main">
+  <section class="hero" id="home" aria-label="Apresentação" data-aria="introAria">
+    <figure class="hero-media" aria-hidden="true"><img class="hero-bg" src="assets/guilherme-fonseca.jpeg" alt="" width="1200" height="1600" decoding="async"><img class="hero-fg" src="assets/guilherme-fonseca.jpeg" alt="" width="1200" height="1600" fetchpriority="high" decoding="async" data-parallax="0.14"></figure>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <h1 class="sr-only"><span>Guilherme Fonseca.</span> <span data-t="heroLine">Tecnologia que simplifica.</span></h1>
+    <div class="marquee hero-marquee" data-marquee="heroMarquee" aria-hidden="true"><div class="marquee-track"></div></div>
+    <p class="hero-sub" data-reveal data-t="heroIntro">Conecto operações e tecnologia para transformar processos complexos em soluções mais claras.</p>
+    <div class="hero-foot"><span data-t="heroLeft">/SÃO PAULO · BR/</span><a href="#intro"><span aria-hidden="true">↓</span> <span data-t="scroll">ROLE PARA EXPLORAR</span> <span aria-hidden="true">↓</span></a><a href="Guilherme_Fonseca_CV_EN.pdf" download data-t="heroRight">/CURRÍCULO EM INGLÊS/</a></div>
+  </section>
+
+  <section class="intro section-pad" id="intro">
+    <div class="section-inner center">
+      <span class="pill" data-reveal data-t="introPill">O que eu faço</span>
+      <h2 class="split" data-split data-t="introTitle">Tecnologia que simplifica o que a operação faz à mão.</h2>
+      <p class="lead" data-reveal data-t="introText">Comecei no atendimento e na administração. Hoje entendo como cada área trabalha, encontro onde o processo trava e construo o fluxo que tira o retrabalho do caminho.</p>
+    </div>
+    <div class="services" data-stagger>
+      <article class="service glow-card"><span class="icon-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h12"/><circle cx="20" cy="19" r="1.6" class="dot"/></svg></span><h3 data-t="svc1Title">Automação de processos</h3><p data-t="svc1Text">Formulários, planilhas e Apps Script viram esteiras com fila, regra e histórico.</p><a href="#work" class="more"><span data-t="seeProjects">Ver projetos</span> <span aria-hidden="true">›</span></a></article>
+      <article class="service glow-card"><span class="icon-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="13" rx="2.5"/><path d="M3.5 9h17M8 21h8"/><circle cx="17" cy="13.5" r="1.6" class="dot"/></svg></span><h3 data-t="svc2Title">Plataformas internas</h3><p data-t="svc2Text">Aplicações web com um registro por caso, perfis de acesso e filas por área.</p><a href="#codigo" class="more"><span data-t="seeCode">Ver o código</span> <span aria-hidden="true">›</span></a></article>
+      <article class="service glow-card"><span class="icon-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M7.5 15l3.5-4 3 2.5 4.5-6"/><circle cx="18.5" cy="7.5" r="1.6" class="dot"/></svg></span><h3 data-t="svc3Title">Dados e indicadores</h3><p data-t="svc3Text">Retornos de API e JSON organizados em painéis que mostram prazo e gargalo.</p><a href="#gupy" class="more"><span data-t="seeGupy">Ver o caso Gupy</span> <span aria-hidden="true">›</span></a></article>
+      <article class="service glow-card"><span class="icon-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17.5V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9.5L5 19.5Z"/><circle cx="15.5" cy="10.5" r="1.6" class="dot"/></svg></span><h3 data-t="svc4Title">Suporte e adoção</h3><p data-t="svc4Text">Go-live de plataformas, orientação a lideranças e ponte entre operação e TI.</p><a href="#about" class="more"><span data-t="seePath">Ver trajetória</span> <span aria-hidden="true">›</span></a></article>
+    </div>
+  </section>
+
+  <section class="ohto-section section-pad" id="ohto">
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="section-inner ohto-grid">
+      <div class="ohto-copy">
+        <span class="pill" data-reveal data-t="ohtoEyebrow">01 / Ecossistema OHTO</span>
+        <h2 class="split" data-split data-t="ohtoHeadline">Uma ideia.
+Muitas conexões.</h2>
+        <p class="lead" data-reveal data-t="ohtoIntro">Uma arquitetura de IA para conectar memória, dispositivos e fluxos de trabalho em três aplicações complementares.</p>
+        <div class="ohto-projects" data-stagger>
+          <article class="glass app-card"><div class="app-top"><h3>OHTO</h3><span class="item-version">v0.5</span><span class="app-state" data-t="ohtoState">NÚCLEO EM TESTE</span></div><p data-t="ohtoPersonal"></p><ul class="chips" aria-label="Recursos do OHTO" data-aria="ohtoPersonalFeatures"><li data-t="personalVoice">Voz e memória</li><li data-t="personalCore">Núcleo local</li><li data-t="personalPolicy">Política de uso</li></ul></article>
+          <article class="glass app-card"><div class="app-top"><h3>OHTO Corp</h3><span class="item-version">v0.16</span><span class="app-state" data-t="corpState">PROTÓTIPO</span></div><p data-t="ohtoCorp"></p><ul class="chips" aria-label="Recursos do OHTO Corp" data-aria="ohtoCorpFeatures"><li data-t="corpPipeline">Esteira em escala</li><li data-t="corpContext">Contexto entre pedidos</li><li data-t="corpIndicators">Indicadores com IA</li></ul></article>
+          <article class="glass app-card"><div class="app-top"><h3>OHTO Dev</h3><span class="item-version">v1</span><span class="app-state" data-t="devState">EM USO INTERNO</span></div><p data-t="ohtoDev"></p><ul class="chips" aria-label="Recursos do OHTO Dev" data-aria="ohtoDevFeatures"><li data-t="devAgents">Oito especialistas</li><li data-t="devVersions">Testes e versões</li><li data-t="devApproval">Aprovação humana</li></ul></article>
+        </div>
+        <p class="ohto-concepts" data-reveal data-t="ohtoConcepts"></p>
+        <p class="note-small" data-reveal data-t="ohtoNote"></p>
+      </div>
+      <div class="hologram-panel glass" data-reveal>
+        <div class="panel-label"><span>OHTO / HOLOGRAM</span><span class="status-dot"></span></div>
+        <div class="hologram-stage" id="hologram-stage"><img class="holo-fallback" src="assets/ohto-mascot-800.webp" alt="Mascote original do OHTO, um polvo com iluminação violeta e azul" data-alt="mascotAlt" width="800" height="800" loading="lazy" decoding="async"><canvas id="hologram-canvas" aria-hidden="true"></canvas>
+          <div class="holo-poses glass-pill" role="group" aria-label="Formas do holograma" data-aria="holoPoses"><button type="button" data-pose="0" aria-pressed="true">OHTO</button><button type="button" data-pose="1" aria-pressed="false" data-t="poseLogo">Logo</button></div>
+          <div class="holo-controls" role="group" aria-label="Controles do holograma" data-aria="holoControls"><button id="holo-left" class="glass-round" aria-label="Girar para a esquerda" data-aria="holoLeft">←</button><button id="holo-right" class="glass-round" aria-label="Girar para a direita" data-aria="holoRight">→</button></div>
+        </div>
+        <div class="panel-bottom"><span data-t="holoCaption">MASCOTE OHTO · ESTUDO 3D</span><span data-t="holoHint">PASSE O CURSOR</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reel" id="work" aria-labelledby="work-title">
+    <div class="reel-sticky">
+      <div class="reel-head">
+        <span class="pill" data-t="selected">02 / Projetos</span>
+        <h2 id="work-title" class="reel-title" data-reel-title><span data-t="workTitleA">Do problema</span> <em data-t="workTitleB">ao processo.</em></h2>
+        <p class="reel-note" data-t="workNote">Experiências reais na interseção entre pessoas, processos e tecnologia.</p>
+      </div>
+      <div class="reel-track" data-reel-track>
+        <article class="reel-card" data-case="plataforma" tabindex="0"><div class="reel-img" data-img-reveal><img src="assets/portfolio/plataforma.svg" alt=""></div><div class="reel-body"><span class="reel-tags" data-t="slide0Tags"></span><h3 data-t="slide0Title"></h3><p data-t="slide0Desc"></p></div><span class="round-go" aria-hidden="true">↗</span></article>
+        <article class="reel-card" data-case="esteira" tabindex="0"><div class="reel-img" data-img-reveal><img src="assets/portfolio/esteira.svg" alt=""></div><div class="reel-body"><span class="reel-tags" data-t="slide1Tags"></span><h3 data-t="slide1Title"></h3><p data-t="slide1Desc"></p></div><span class="round-go" aria-hidden="true">↗</span></article>
+        <article class="reel-card" data-case="gupy" tabindex="0"><div class="reel-img" data-img-reveal><img src="assets/portfolio/gupy.svg" alt=""></div><div class="reel-body"><span class="reel-tags" data-t="slide2Tags"></span><h3 data-t="slide2Title"></h3><p data-t="slide2Desc"></p></div><span class="round-go" aria-hidden="true">↗</span></article>
+        <article class="reel-card" data-case="data" tabindex="0"><div class="reel-img" data-img-reveal><img src="assets/portfolio/indicadores.svg" alt=""></div><div class="reel-body"><span class="reel-tags" data-t="slide3Tags"></span><h3 data-t="slide3Title"></h3><p data-t="slide3Desc"></p></div><span class="round-go" aria-hidden="true">↗</span></article>
+        <article class="reel-card" data-case="corp" tabindex="0"><div class="reel-img" data-img-reveal><img src="assets/portfolio/recrutamento.svg" alt=""></div><div class="reel-body"><span class="reel-tags" data-t="slide4Tags"></span><h3 data-t="slide4Title"></h3><p data-t="slide4Desc"></p></div><span class="round-go" aria-hidden="true">↗</span></article>
+        <article class="reel-card" data-case="fabrica" tabindex="0"><div class="reel-img" data-img-reveal><img src="assets/portfolio/fabrica.svg" alt=""></div><div class="reel-body"><span class="reel-tags" data-t="slide5Tags"></span><h3 data-t="slide5Title"></h3><p data-t="slide5Desc"></p></div><span class="round-go" aria-hidden="true">↗</span></article>
+        <article class="reel-card" data-case="support" tabindex="0"><div class="reel-img" data-img-reveal><img src="assets/portfolio/suporte.svg" alt=""></div><div class="reel-body"><span class="reel-tags" data-t="slide6Tags"></span><h3 data-t="slide6Title"></h3><p data-t="slide6Desc"></p></div><span class="round-go" aria-hidden="true">↗</span></article>
+      </div>
+      <div class="reel-progress" aria-hidden="true"><i data-reel-bar></i></div>
+    </div>
+  </section>
+
+  <section class="story section-pad" id="gupy">
+    <div class="section-inner story-grid">
+      <article class="story-card" data-reveal>
+        <span class="pill pill-dark">GUPY / API / JSON / BI</span>
+        <p class="story-quote" data-t="gupyQuote">“Na migração para a Gupy, fui a ponte entre a operação e a tecnologia: li os retornos da API e as estruturas JSON e transformei dados de recrutamento e admissão em painéis no Looker Studio.”</p>
+        <div class="story-person"><img src="assets/guilherme-fonseca.jpeg" alt="" width="48" height="48" loading="lazy"><div><strong>Guilherme Fonseca</strong><span data-t="roleGR">Suporte a sistemas e automação</span></div></div>
+        <span class="story-divider" aria-hidden="true"></span>
+        <div class="story-metric"><strong data-t="tenThousand">10.000+</strong><span data-t="gupyApplications">candidaturas processadas em 20 dias</span><button class="link-line" data-case="gupy"><span data-t="gupyCta">Explorar o projeto Gupy</span> <span aria-hidden="true">→</span></button></div>
+      </article>
+      <aside class="story-side glass" data-reveal>
+        <span class="icon-ring big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14l-5 6v5l-4 2v-7Z"/><circle cx="17.5" cy="17.5" r="1.6" class="dot"/></svg></span>
+        <dl class="side-stats"><div><dt data-t="fiveThousand">5.000+</dt><dd data-t="gupyDocuments">documentos no fluxo de validação acompanhado</dd></div><div><dt>40%</dt><dd data-t="gupyAutonomous">dos documentos validados autonomamente</dd></div><div><dt>≈ 50 h</dt><dd data-t="gupyHours">de revisão manual poupadas</dd></div></dl>
+      </aside>
+    </div>
+    <p class="section-inner note-small" data-reveal data-t="gupyImpactNote"></p>
+  </section>
+
+  <section class="code-section section-pad" id="codigo">
+    <div class="orbs orbs-code" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="section-inner">
+      <div class="section-head">
+        <div><span class="pill" data-reveal data-t="codeLabel">03 / Código aberto</span><h2 class="split" data-split data-t="codeTitle">Código que já
+roda em produção.</h2></div>
+        <p class="lead" data-reveal data-t="codeNote"></p>
+      </div>
+      <div class="repo-grid" data-stagger>
+        <article class="repo-card glass" data-tilt><div class="repo-card-top"><img src="assets/portfolio/repo-plataforma.svg" alt="" width="120" height="120"><span class="repo-badge" data-t="repoSoon">ABERTURA EM BREVE</span></div><h3>plataforma-movimentacoes</h3><p data-t="repoPlatformDesc"></p><dl class="repo-stats"><div><dt data-t="repoLanguage">Linguagem</dt><dd>JavaScript (ESM)</dd></div><div><dt data-t="repoTests">Testes</dt><dd>123</dd></div><div><dt data-t="repoDeps">Dependências</dt><dd data-t="repoNone">Nenhuma</dd></div></dl><button type="button" class="glass-btn" data-repo="plataforma-movimentacoes"><span data-t="repoOpen">Abrir o código</span><span aria-hidden="true">→</span></button></article>
+        <article class="repo-card glass" data-tilt><div class="repo-card-top"><img src="assets/portfolio/repo-esteira.svg" alt="" width="120" height="120"><span class="repo-badge" data-t="repoSoon">ABERTURA EM BREVE</span></div><h3>esteira-movimentacoes</h3><p data-t="repoPipelineDesc"></p><dl class="repo-stats"><div><dt data-t="repoLanguage">Linguagem</dt><dd>Apps Script</dd></div><div><dt data-t="repoModules">Módulos</dt><dd>37</dd></div><div><dt data-t="repoFunctions">Funções</dt><dd>330</dd></div></dl><button type="button" class="glass-btn" data-repo="esteira-movimentacoes"><span data-t="repoOpen">Abrir o código</span><span aria-hidden="true">→</span></button></article>
+        <article class="repo-card repo-card-wide glass" data-tilt><div class="repo-card-top"><img src="assets/portfolio/repo-agentlab.svg" alt="" width="120" height="120"><span class="repo-badge" data-t="repoSoon">ABERTURA EM BREVE</span></div><h3>agent-lab</h3><p data-t="repoAgentDesc"></p><dl class="repo-stats"><div><dt data-t="repoLanguage">Linguagem</dt><dd>JavaScript (Node)</dd></div><div><dt data-t="repoTests">Testes</dt><dd>39</dd></div><div><dt data-t="repoDeps">Dependências</dt><dd data-t="repoNone">Nenhuma</dd></div></dl><button type="button" class="glass-btn" data-repo="agent-lab"><span data-t="repoOpen">Abrir o código</span><span aria-hidden="true">→</span></button></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="office-section section-pad" id="escritorio" aria-labelledby="office-title">
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="section-inner">
+      <div class="section-head">
+        <div><span class="pill" data-reveal data-t="officeLabel">04 / Escritório de agentes</span><h2 id="office-title" class="split" data-split data-t="officeTitle">Uma empresa de agentes,
+com decisão humana.</h2></div>
+        <p class="lead" data-reveal data-t="officeLead"></p>
+      </div>
+      <figure class="office-figure glass" data-img-reveal><img src="assets/portfolio/escritorio-geral.webp" alt="" data-alt="officeAlt" width="1800" height="957" loading="lazy" decoding="async"><figcaption data-t="officeCaption"></figcaption></figure>
+      <dl class="office-stats" data-stagger>
+        <div class="glass"><dt>20</dt><dd data-t="officeStatAgents"></dd></div>
+        <div class="glass"><dt>9</dt><dd data-t="officeStatFronts"></dd></div>
+        <div class="glass"><dt>54</dt><dd data-t="officeStatTests"></dd></div>
+        <div class="glass"><dt>~95%</dt><dd data-t="officeStatContext"></dd></div>
+      </dl>
+      <div class="office-cols" data-stagger>
+        <article class="glass"><span class="office-step">01</span><h3 data-t="officeCol1Title"></h3><p data-t="officeCol1Text"></p></article>
+        <article class="glass"><span class="office-step">02</span><h3 data-t="officeCol2Title"></h3><p data-t="officeCol2Text"></p></article>
+        <article class="glass"><span class="office-step">03</span><h3 data-t="officeCol3Title"></h3><p data-t="officeCol3Text"></p></article>
+      </div>
+      <h3 class="office-subtitle" data-reveal data-t="officeFrontsTitle">As frentes</h3>
+      <ul class="sector-grid" data-stagger>
+        <li style="--c:#7221ff"><strong>OHTO</strong><span data-t="frontOhto"></span></li>
+        <li style="--c:#ffc247"><strong data-t="frontTrainingName">Treinamento</strong><span data-t="frontTraining"></span></li>
+        <li style="--c:#2b9fd6"><strong data-t="frontOptName">Otimização</strong><span data-t="frontOpt"></span></li>
+        <li style="--c:#9c6b30"><strong data-t="frontMemoryName">Memória</strong><span data-t="frontMemory"></span></li>
+        <li style="--c:#f0512d"><strong data-t="frontBrandName">Marca</strong><span data-t="frontBrand"></span></li>
+        <li style="--c:#3b8fd9"><strong data-t="frontSalesName">Comercial</strong><span data-t="frontSales"></span></li>
+        <li style="--c:#2f9e8f"><strong data-t="frontSitesName">Oficina de sites</strong><span data-t="frontSites"></span></li>
+        <li style="--c:#4f9a4f"><strong data-t="frontOpsName">Manutenção</strong><span data-t="frontOps"></span></li>
+        <li style="--c:#63e6c3"><strong data-t="frontCodexName">Parceria</strong><span data-t="frontCodex"></span></li>
+      </ul>
+      <figure class="office-figure office-detail glass" data-img-reveal><img src="assets/portfolio/escritorio-detalhe.webp" alt="" data-alt="officeDetailAlt" width="1488" height="740" loading="lazy" decoding="async"><figcaption data-t="officeDetailCaption"></figcaption></figure>
+      <p class="note-small" data-reveal data-t="officeNote"></p>
+      <button type="button" class="link-line" data-case="fabrica"><span data-t="officeCta">Ver a arquitetura completa</span> <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <section class="about section-pad" id="about">
+    <div class="section-inner about-grid">
+      <figure class="about-portrait" data-img-reveal><img src="assets/guilherme-fonseca.jpeg" alt="Retrato de Guilherme Fonseca" data-alt="portraitAlt" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><span>GUILHERME FONSECA</span><span>SÃO PAULO / BR</span></figcaption></figure>
+      <div class="about-copy">
+        <span class="pill" data-reveal data-t="aboutLabel">04 / Um pouco sobre mim</span>
+        <h2 class="split" data-split><span data-t="aboutTitle1">Curiosidade técnica.</span> <em data-t="aboutTitle2">Visão de negócio.</em></h2>
+        <p data-reveal data-t="aboutText"></p>
+        <p data-reveal data-t="aboutText2"></p>
+        <div class="chips skill-set" data-stagger><span>Google Apps Script</span><span>Looker Studio</span><span>JavaScript</span><span>Python</span><span>API &amp; JSON</span><span data-t="saas">Suporte SaaS</span><span data-t="sql">SQL · em estudo</span></div>
+      </div>
+    </div>
+    <div class="section-inner journey">
+      <h3 class="journey-title" data-reveal data-t="journeyTitle">Meu caminho até aqui</h3>
+      <ol class="stack" aria-label="Trajetória profissional" data-aria="careerTimeline">
+        <li class="stack-card" data-tilt style="--i:0"><div class="stack-inner"><span class="stack-date">2022 — 2024</span><h4>Instituto Mackenzie</h4><p data-t="roleMackenzie"></p><span class="stack-step" aria-hidden="true">01</span></div></li>
+        <li class="stack-card" data-tilt style="--i:1"><div class="stack-inner"><span class="stack-date">2024 — 2026</span><h4 data-t="commercial">Atendimento &amp; operações</h4><p data-t="roleCommercial"></p><span class="stack-step" aria-hidden="true">02</span></div></li>
+        <li class="stack-card is-current" data-tilt style="--i:2"><div class="stack-inner"><span class="stack-date">2026 — <span data-t="now">ATUAL</span></span><h4>Grupo GR</h4><p data-t="roleGR"></p><span class="stack-step" aria-hidden="true">03</span></div></li>
+      </ol>
+      <section class="education" aria-labelledby="education-title"><h3 id="education-title" data-t="educationLabel">FORMAÇÃO</h3><div class="education-grid" data-stagger>
+        <article class="education-card"><a class="institution-mark" href="https://www.cruzeirodosul.edu.br/" target="_blank" rel="noopener noreferrer" aria-label="Universidade Cruzeiro do Sul"><img src="assets/education/cruzeiro-do-sul.svg" alt="" width="611" height="150" loading="lazy" decoding="async"></a><div><p class="education-school">Universidade Cruzeiro do Sul</p><h4 data-t="degree">Análise e Desenvolvimento de Sistemas</h4><p class="education-date" data-t="universityDate">Conclusão prevista em 2028</p></div></article>
+        <article class="education-card"><a class="institution-mark" href="https://etecitaquerall.cps.sp.gov.br/" target="_blank" rel="noopener noreferrer" aria-label="Etec Itaquera II"><img src="assets/education/etec-itaquera-ii.png" alt="" width="2048" height="531" loading="lazy" decoding="async"></a><div><p class="education-school">Etec Itaquera II</p><h4 data-t="technical">Técnico em Administração</h4><p class="education-date" data-t="technicalDate">Concluído em 2023</p></div></article>
+      </div></section>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="marquee contact-marquee" data-marquee="contactMarquee" data-reverse aria-hidden="true"><div class="marquee-track"></div></div>
+    <div class="section-inner contact-grid">
+      <div><span class="pill" data-reveal data-t="contactLabel">05 / Vamos conversar</span><h2 class="split" data-split><span data-t="contactTitle1">Uma boa conexão</span> <em data-t="contactTitle2">começa por aqui.</em></h2></div>
+      <div><p class="lead" data-reveal data-t="contactText"></p><div class="chips language-note"><span data-t="portuguese">PORTUGUÊS NATIVO</span><span data-t="english">INGLÊS B2</span></div></div>
+    </div>
+    <div class="section-inner">
+      <a class="email" href="mailto:gfonsek2005@gmail.com" data-reveal>gfonsek2005@gmail.com <span class="round-go" aria-hidden="true">↗</span></a>
+      <div class="contact-links"><a href="https://www.linkedin.com/in/guilherme-fonseca-177986234/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/fons3s" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="Guilherme_Fonseca_CV_EN.pdf" download data-t="cvFooter">Currículo em inglês ↓</a><a href="portfolio-source.zip" download data-t="source">Código deste portfólio ↓</a></div>
+    </div>
+  </section>
+</main>
+<footer class="section-inner footer"><span>/EST 2026/</span><span>© 2026 Guilherme Fonseca</span><a href="#home" data-t="backTop">/VOLTAR AO INÍCIO/</a></footer>
+<dialog id="case-dialog" class="glass-dialog" data-lenis-prevent aria-labelledby="case-title"><button class="close" id="close-dialog" aria-label="Fechar" data-aria="closeAria">×</button><span class="pill" id="case-label"></span><h2 id="case-title"></h2><div id="case-body"></div><a class="glass-btn" href="mailto:gfonsek2005@gmail.com"><span data-t="caseContact">Conversar sobre meu trabalho</span><span aria-hidden="true">→</span></a></dialog>
+<dialog id="repo-dialog" class="repo-dialog" data-lenis-prevent aria-labelledby="repo-title"><header class="repo-head"><button type="button" class="repo-back" data-t="repoBack">← Arquivos</button><div><span class="pill" data-t="repoSoon">ABERTURA EM BREVE</span><h2 id="repo-title"></h2><p class="repo-meta"></p></div><button class="close repo-close" aria-label="Fechar" data-aria="closeAria">×</button></header><div class="repo-body"><div class="repo-tree" role="navigation" aria-label="Arquivos" data-aria="repoTreeAria"></div><div class="repo-file"><p class="repo-path"></p><div class="repo-view" tabindex="0"></div></div></div></dialog>
+</body>
+</html>
