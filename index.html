@@ -173,12 +173,12 @@ h2{color:var(--ink);font-size:clamp(26px,3.4vw,34px);line-height:1.15;font-weigh
 .hl h3{margin-top:14px;color:var(--ink);font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.03em}
 .hl .lead{margin-top:10px;color:var(--body);font-size:16px}
 .apps{margin-top:18px;display:grid}
-.apps li{padding:14px 0;border-top:1px solid var(--line-2)}
+.apps li{border-top:1px solid var(--line-2)}
 .app-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
 .app-top b{font-family:var(--mono);font-weight:500;font-size:14.5px;color:var(--ink)}
 .ver{font-family:var(--mono);font-size:11.5px;color:var(--violet);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px}
 .state{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.apps p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.apps .ap{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
 .apps .nums{margin-top:6px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
 .apps .nums b{color:var(--ink);font-weight:500}
 .fineprint{margin-top:12px;font-size:13px;color:var(--dim)}
@@ -248,6 +248,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
 .cta h3 code{font-family:var(--mono);font-weight:500}
 .cta p{margin-top:6px;color:var(--muted);font-size:15px}
 .cta .btn{justify-self:start}
+.cta-act{display:flex;flex-wrap:wrap;gap:8px}
 
 /* Código aberto: cartões no formato do site publicado */
 .rp{display:block;height:var(--h,64px);width:var(--h,64px);background:currentColor;color:var(--ink);opacity:.85;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;flex:none}
@@ -266,7 +267,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
 .repo-stats div{min-width:0}
 .repo-stats dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .repo-stats dd{margin-top:4px;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
-.repo-card .btn{margin-top:auto;align-self:flex-start}
+.repo-act{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 
 /* Experiência: empresa e período fixos à esquerda enquanto os resultados passam */
 /* Trilho contínuo; o preenchimento segue a rolagem (--p, 0 a 1). Sem JS, fica cheio. */
@@ -422,10 +423,200 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   .keynums{grid-template-columns:repeat(6,minmax(0,1fr))}
   .arch{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* ===== Gatilhos das telas de detalhe ===== */
+html:not(.js) .btn[data-det],html:not(.js) .more,html:not(.js) .s-act{display:none}
+.more{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.more .i{width:14px;height:14px;transition:transform var(--t) var(--ease)}
+.js [data-det]{cursor:pointer}
+.js [data-det]:hover .more .i{transform:translateX(3px)}
+button.row,button.app{display:grid;width:100%;margin:0;background:none;border:0;border-radius:0;color:inherit;font:inherit;text-align:left}
+button.app{display:block;padding:14px 0}
+.js .row[data-det]:hover,.js .app:hover{background:var(--accent-soft);box-shadow:-12px 0 0 var(--accent-soft),12px 0 0 var(--accent-soft)}
+.js .row[data-det]:hover .row-name,.js .row[data-det]:hover>.i:first-child{color:var(--accent)}
+.js .row[data-det]:hover .go{color:var(--accent);transform:translateX(2px)}
+.row .more{margin-left:auto}
+.app .more{margin-top:8px}
+.s-act{margin-top:16px}
+.js .repo-card[data-det]:hover{border-color:var(--accent)}
+.row-meta .more{flex-basis:100%;margin-left:0}
+
+/* ===== Mescla de modelos ===== */
+.mix{margin-top:18px;border-radius:20px;padding:22px;border:1px solid var(--line-3);background:linear-gradient(135deg,var(--violet-soft),transparent 55%),var(--surface)}
+.mix-kicker{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--violet);padding:5px 10px;border-radius:999px;background:var(--violet-soft)}
+.mix-kicker .i{width:14px;height:14px}
+.mix h3{margin-top:12px;color:var(--ink);font-size:clamp(20px,2.8vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.mix-grid{margin-top:16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.mix-col{border:1px solid var(--line-2);border-radius:14px;padding:16px;background:var(--bg);min-width:0}
+.mix-a{border-top:3px solid var(--violet)}
+.mix-b{border-top:3px solid var(--accent)}
+.mix-col h4{margin:0;color:var(--ink);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.mix-col p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.mix-col .mix-role{margin-top:2px;font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.mix-mid{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim);text-align:center}
+.mix-mid .mx{font-style:normal;font-size:20px;color:var(--accent);line-height:1}
+.mix-mid .mx::before{content:"⇅"}
+.mix-prof-t{margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.mix-prof{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.mix-prof li{font-size:13.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line-3);color:var(--ink);background:var(--bg)}
+.mix-nums{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.mix-nums div{background:var(--surface);padding:12px 14px;min-width:0}
+.mix-nums dt{color:var(--ink);font-size:clamp(22px,4vw,30px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
+.mix-nums dd{margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.mix-foot{margin-top:14px;font-size:14.5px;color:var(--muted);max-width:70ch}
+@media (min-width:760px){
+  .mix{padding:28px}
+  .mix-grid{grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);align-items:stretch}
+  .mix-mid{flex-direction:column;flex-wrap:nowrap}
+  .mix-mid .mx::before{content:"⇄"}
+}
+
+/* ===== Diálogo ===== */
+html.det-open{overflow:hidden;padding-right:var(--sbw,0px)}
+.det{--dpad:clamp(16px,4vw,40px);padding:0;border:1px solid var(--line-3);border-radius:22px;background:var(--bg);color:var(--body);width:min(1040px,calc(100% - 48px));max-width:none;max-height:92vh;max-height:min(92dvh,920px);margin:auto;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.4);font-family:var(--sans);font-size:16px;line-height:1.6}
+.det[open]{display:flex;flex-direction:column}
+.det::backdrop{background:rgba(12,14,28,.68);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media (prefers-reduced-motion:no-preference){
+  .det[open]{animation:detin .22s var(--ease)}
+  @keyframes detin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+}
+.det-bar{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line-2);background:var(--surface)}
+.det-count{min-width:3.6em;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.det-close{margin-left:auto}
+.det-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+@media (max-width:640px){
+  .det{width:calc(100% - 12px);max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);border-radius:18px}
+  .det-nav-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .det-nav{padding:0 11px}
+}
+
+/* ===== Painel de cada projeto ===== */
+.dp{--c:var(--violet);padding-bottom:28px}
+.dp-ohto{--c:#7a4cf0}.dp-ohto-corp{--c:#e0522a}.dp-ohto-dev{--c:#12a39a}.dp-plataforma{--c:#3b82f6}.dp-esteira{--c:#2f9e6b}
+.dp-gupy{--c:#e0a21a}.dp-indicadores{--c:#e0457b}.dp-suporte{--c:#1996d6}.dp-escritorio{--c:#8b5cf6}.dp-agent-lab{--c:#f0612d}
+.dp-head{padding:30px var(--dpad) 24px;border-top:4px solid var(--c);background:radial-gradient(120% 150% at 0% 0%,color-mix(in srgb,var(--c) 20%,transparent),transparent 62%)}
+.dp-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dp-tag{font-family:var(--mono);font-size:12px;color:var(--ink);padding:4px 11px;border-radius:999px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.dp-repo{font-family:var(--mono);font-size:12.5px;color:var(--dim);overflow-wrap:anywhere}
+.dp-title{margin-top:14px;color:var(--ink);font-size:clamp(25px,4.4vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.035em;text-wrap:balance;outline:none}
+.dp-impact{margin-top:12px;max-width:58ch;color:var(--ink);font-size:clamp(16.5px,2.2vw,20px);line-height:1.45}
+.dp-nums{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.dp-nums div{background:var(--surface);padding:14px 16px;min-width:0}
+.dp-nums dt{color:color-mix(in srgb,var(--c) 62%,var(--ink));font-size:clamp(26px,4.4vw,38px);line-height:1.05;font-weight:700;letter-spacing:-.04em;overflow-wrap:anywhere}
+.dp-nums dd{margin-top:5px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.dp-note{margin-top:10px;font-size:13px;color:var(--muted);font-style:italic}
+.dp>.dp-cols,.dp>.dp-how,.dp>.dp-res,.dp>.dp-meta,.dp>.dp-tech,.dp>.dp-foot{margin-top:28px;padding-inline:var(--dpad)}
+.dp h3{margin:0 0 10px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.dp-cols{display:grid;gap:26px 44px;grid-template-columns:minmax(0,1fr)}
+.dp-sec>p{font-size:16px;color:var(--body)}
+.dp .ticks{margin-top:0}
+.dp-res>p{font-size:clamp(16px,1.9vw,18px);line-height:1.55;color:var(--ink);padding:2px 0 2px 16px;border-left:3px solid var(--c)}
+.dp-meta{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.dp-meta div{padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface);min-width:0}
+.dp-meta dt{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.dp-meta dd{margin-top:4px;font-size:15px;color:var(--ink)}
+.dp-tech .chips li{font-size:13.5px;padding:6px 12px}
+.dp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dp-priv{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.dp-priv::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--line-3)}
+@media (min-width:820px){
+  .dp-cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .dp-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ===== Diagramas ===== */
+.dg{padding:16px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface)}
+.dg ol,.dg ul{list-style:none;padding:0}
+.dg .metro{padding-left:28px}
+.nd{position:relative;min-width:0;padding:10px 12px;border:1px solid var(--line-3);border-radius:12px;background:var(--bg)}
+.nd>b{display:block;color:var(--ink);font-size:14px;font-weight:600;line-height:1.3}
+.nd>span{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.nd.hot,.nd-c{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.nd.human{border-color:var(--accent);background:var(--accent-soft)}
+.nd-wide{margin-top:12px;text-align:center;border-style:dashed}
+.dg-cap{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.dg-sub,.cells-t,.split-t{margin:18px 0 8px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.dg-row,.gate,.lanes{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-items:center}
+.dg-row>li,.gate>li,.lanes>li{position:relative}
+.dg-row>li:not(:last-child)::after,.gate>li:not(:last-child)::after,.lanes>li:not(:last-child)::after{content:"↓";content:"↓" / "";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-size:15px;line-height:16px;color:var(--c)}
+@media (min-width:720px){
+  .dg-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dg-row4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dg-row5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .gate{grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr) minmax(0,1.1fr) minmax(0,1.1fr)}
+  .dg-row>li:not(:last-child)::after,.gate>li:not(:last-child)::after{content:"→";content:"→" / "";left:auto;right:-18px;bottom:auto;top:50%;transform:translateY(-50%);width:16px;text-align:center}
+}
+@media (min-width:900px){
+  .lanes{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lanes>li:not(:last-child)::after{content:"→";content:"→" / "";left:auto;right:-18px;bottom:auto;top:50%;transform:translateY(-50%);width:16px;text-align:center}
+}
+.nd-core{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.nd-core ul{margin-top:6px;display:grid;gap:4px}
+.nd-core ul li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.4;color:var(--body)}
+.nd-core ul li::before{content:"";position:absolute;left:1px;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cells li{text-align:center;padding:8px 0;border-radius:8px;border:1px solid var(--line-3);background:var(--bg);font-family:var(--mono);font-size:13px;color:var(--ink)}
+.cells li:last-child{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+@media (min-width:720px){.cells{grid-template-columns:repeat(11,minmax(0,1fr))}}
+.roles{counter-reset:r;display:flex;flex-wrap:wrap;gap:8px}
+.roles li{counter-increment:r;padding:6px 12px;border-radius:999px;border:1px solid var(--line-3);background:var(--bg);font-size:13.5px;color:var(--ink)}
+.roles li::before{content:counter(r);margin-right:7px;font-family:var(--mono);color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}
+.st{padding:12px;border-radius:12px;border:1px solid var(--line-3);background:var(--bg);min-width:0}
+.st i{display:grid;place-items:center;width:24px;height:24px;margin-bottom:6px;border-radius:50%;background:color-mix(in srgb,var(--c) 24%,transparent);font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.st b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.st span{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.st.dash{border-style:dashed}
+.st.hot{border:2px solid var(--c)}
+.back{margin-top:12px;padding:8px 12px;border-radius:10px;border:1px dashed var(--line-3);font-size:13px;color:var(--muted)}
+.back::before{content:"↩";content:"↩" / "";margin-right:8px;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.metro{position:relative;display:grid;padding-left:28px}
+.metro::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line-3)}
+.mt{position:relative;padding-bottom:16px}
+.mt:last-child{padding-bottom:0}
+.mt::before{content:"";position:absolute;left:-28px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
+.mt.gt::before{border-radius:4px;background:var(--c)}
+.mt.end::before{background:var(--c)}
+.mt b{display:block;color:var(--ink);font-size:14.5px;font-weight:600}
+.mt span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+@media (min-width:720px){.mt{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:baseline}}
+.bar{display:flex;height:36px;border-radius:10px;overflow:hidden;border:1px solid var(--line-3)}
+.bar-a{flex:0 0 40%;display:grid;place-items:center;background:var(--c);color:#1b1d33;font-family:var(--mono);font-weight:700}
+.bar-b{flex:1;background:repeating-linear-gradient(135deg,var(--line-2) 0 6px,transparent 6px 12px)}
+.split-l{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.sw.a{background:var(--c)}
+.sw.b{border:1px solid var(--line-3)}
+.sla{display:grid;gap:12px}
+.sla-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;line-height:24px;font-size:13px;color:var(--muted)}
+.sla-track{position:relative;height:24px;border-radius:6px;background:var(--bg);border:1px solid var(--line-2)}
+.sla-track i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:5px;background:color-mix(in srgb,var(--c) 50%,transparent)}
+.sla-track::after{content:"";position:absolute;left:75%;top:-5px;bottom:-5px;border-left:2px dotted var(--ink)}
+.sla-row.over .sla-track i{background:var(--accent)}
+.sla-body em{display:block;margin-top:5px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.sla-key{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.bridge{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.bx{display:grid;place-items:center;font-size:22px;line-height:1.2;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.bx::before{content:"⇅"}
+.fr{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.fr li{padding:6px 12px;border-radius:999px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);font-size:13.5px;color:var(--ink)}
+@media (min-width:720px){
+  .bridge{grid-template-columns:minmax(0,1fr) 40px minmax(0,1.15fr) 40px minmax(0,1fr);align-items:center}
+  .bx::before{content:"⇄"}
+}
+.lane2{display:grid;gap:8px;align-content:start}
+.lane-a{border-color:var(--violet)}
+.lane-b{border-color:var(--accent)}
+.ladder{display:grid;gap:8px}
+.ladder li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent) calc(var(--k) * 25%),transparent calc(var(--k) * 25%)),var(--bg)}
+.ladder li b{color:var(--ink);font-size:14px;font-weight:600}
+.ladder li span{font-size:12.5px;color:var(--muted)}
+
 </style>
 </head>
 <body>
 <script>
+  document.documentElement.classList.add('js');
   // Tema: aplica o salvo antes de pintar para não piscar.
   try { const t = localStorage.getItem('gf-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
@@ -463,6 +654,9 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 </svg>
 
 <div class="page" id="top">
@@ -533,9 +727,9 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
           <h3>OHTO</h3>
           <p class="lead">Uma arquitetura de IA que conecta memória, dispositivos e fluxos de trabalho em três aplicações.</p>
           <ul class="apps">
-            <li><div class="app-top"><b>OHTO</b><span class="ver">v0.5</span><span class="state">núcleo em teste</span></div><p>Assistente pessoal com voz, memória e pesquisa. Roda no meu computador, em Python, com uma única saída de rede e limite diário de uso.</p></li>
-            <li><div class="app-top"><b>OHTO Corp</b><span class="ver">v0.16</span><span class="state">protótipo com dados fictícios</span></div><p>Recrutamento em linguagem natural sobre uma esteira de 11 etapas, com ações em lote e desfazer.</p><p class="nums"><b>150 mil</b> candidaturas simuladas · <b>1.300</b> vagas · <b>270+</b> testes</p></li>
-            <li><div class="app-top"><b>OHTO Dev</b><span class="ver">v1</span><span class="state">em uso interno</span></div><p>Oito agentes especialistas planejam, programam, testam e revisam cada mudança. Publicar depende de aprovação humana.</p></li>
+            <li><button type="button" class="app" data-det="ohto" aria-haspopup="dialog"><span class="app-top"><b>OHTO</b><span class="ver">v0.5</span><span class="state">núcleo em teste</span></span><span class="ap">Assistente pessoal com voz, memória e pesquisa. Roda no meu computador, em Python, com uma única saída de rede e limite diário de uso.</span><span class="more">Ver detalhes<svg class="i"><use href="#i-chev"/></svg></span></button></li>
+            <li><button type="button" class="app" data-det="ohto-corp" aria-haspopup="dialog"><span class="app-top"><b>OHTO Corp</b><span class="ver">v0.16</span><span class="state">protótipo com dados fictícios</span></span><span class="ap">Recrutamento em linguagem natural sobre uma esteira de 11 etapas, com ações em lote e desfazer.</span><span class="ap nums"><b>150 mil</b> candidaturas simuladas · <b>1.300</b> vagas · <b>270+</b> testes</span><span class="more">Ver detalhes<svg class="i"><use href="#i-chev"/></svg></span></button></li>
+            <li><button type="button" class="app" data-det="ohto-dev" aria-haspopup="dialog"><span class="app-top"><b>OHTO Dev</b><span class="state">visão da equipe de desenvolvimento</span></span><span class="ap">A central interna de quem desenvolve o OHTO. Oito agentes especialistas planejam, programam, testam e revisam cada mudança, e publicar depende de aprovação humana.</span><span class="more">Ver detalhes<svg class="i"><use href="#i-chev"/></svg></span></button></li>
           </ul>
           <p class="fineprint">Por baixo: RAG local sobre a memória, servidor MCP de permissões e monitoramento de desempenho.</p>
         </div>
@@ -543,36 +737,36 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
 
       <h3 class="list-title">No trabalho</h3>
       <ol class="rows">
-        <li data-reveal><a class="row" href="https://github.com/fons3s/plataforma-movimentacoes" target="_blank" rel="noopener noreferrer">
+        <li data-reveal><a class="row" href="https://github.com/fons3s/plataforma-movimentacoes" target="_blank" rel="noopener noreferrer" data-det="plataforma" aria-haspopup="dialog">
           <svg class="i"><use href="#i-web"/></svg>
           <span class="row-name">plataforma-movimentacoes</span>
-          <span class="row-body"><span class="row-text">Cada caso levava até 30 minutos de análise entre telas. Criei uma aplicação web com um registro por caso, filas por área e oito perfis de acesso.</span><span class="row-meta"><span><span class="num">123</span> testes</span><span>protótipo com dados fictícios</span></span></span>
-          <svg class="i go"><use href="#i-out"/></svg>
+          <span class="row-body"><span class="row-text">Cada caso levava até 30 minutos de análise entre telas. Criei uma aplicação web com um registro por caso, filas por área e oito perfis de acesso.</span><span class="row-meta"><span><span class="num">123</span> testes</span><span>protótipo com dados fictícios</span><span class="more">Ver detalhes</span></span></span>
+          <svg class="i go"><use href="#i-chev"/></svg>
         </a></li>
-        <li data-reveal><a class="row" href="https://github.com/fons3s/esteira-movimentacoes" target="_blank" rel="noopener noreferrer">
+        <li data-reveal><a class="row" href="https://github.com/fons3s/esteira-movimentacoes" target="_blank" rel="noopener noreferrer" data-det="esteira" aria-haspopup="dialog">
           <svg class="i"><use href="#i-sheet"/></svg>
           <span class="row-name">esteira-movimentacoes</span>
-          <span class="row-body"><span class="row-text">Várias equipes editam as mesmas planilhas. Montei uma fila durável que leva cada caso até SESMT, PCO e ADP sem perder nenhum.</span><span class="row-meta"><span><span class="num">37</span> módulos</span><span><span class="num">330</span> funções</span><span>em uso diário</span></span></span>
-          <svg class="i go"><use href="#i-out"/></svg>
+          <span class="row-body"><span class="row-text">Várias equipes editam as mesmas planilhas. Montei uma fila durável que leva cada caso até SESMT, PCO e ADP sem perder nenhum.</span><span class="row-meta"><span><span class="num">37</span> módulos</span><span><span class="num">330</span> funções</span><span>em uso diário</span><span class="more">Ver detalhes</span></span></span>
+          <svg class="i go"><use href="#i-chev"/></svg>
         </a></li>
-        <li data-reveal><div class="row">
+        <li data-reveal><button type="button" class="row" data-det="gupy" aria-haspopup="dialog">
           <svg class="i"><use href="#i-chart"/></svg>
           <span class="row-name">gupy-dados</span>
-          <span class="row-body"><span class="row-text">Na migração para a Gupy, li os retornos da API e o JSON e montei painéis de recrutamento no Looker Studio.</span><span class="row-meta"><span><span class="num">10 mil+</span> candidaturas em 20 dias</span><span><span class="num">40%</span> de 5.000+ documentos sem revisão manual</span></span></span>
-          <span></span>
-        </div></li>
-        <li data-reveal><div class="row">
+          <span class="row-body"><span class="row-text">Na migração para a Gupy, apoiei a ponte entre operação e TI e li os retornos da API e o JSON para montar painéis de recrutamento e admissão no Looker Studio.</span><span class="row-meta"><span><span class="num">10 mil+</span> candidaturas em 20 dias (operação acompanhada)</span><span><span class="num">40%</span> de 5.000+ documentos sem revisão manual</span><span class="more">Ver detalhes</span></span></span>
+          <svg class="i go"><use href="#i-chev"/></svg>
+        </button></li>
+        <li data-reveal><button type="button" class="row" data-det="indicadores" aria-haspopup="dialog">
           <svg class="i"><use href="#i-chart"/></svg>
           <span class="row-name">indicadores</span>
-          <span class="row-body"><span class="row-text">Prazos e SLAs ficavam espalhados. Construí e mantenho painéis que mostram onde o processo atrasa.</span><span class="row-meta"><span>Looker Studio</span></span></span>
-          <span></span>
-        </div></li>
-        <li data-reveal><div class="row">
+          <span class="row-body"><span class="row-text">Prazos e SLAs ficavam espalhados. Construí e mantenho painéis que mostram onde o processo atrasa.</span><span class="row-meta"><span>Looker Studio</span><span class="more">Ver detalhes</span></span></span>
+          <svg class="i go"><use href="#i-chev"/></svg>
+        </button></li>
+        <li data-reveal><button type="button" class="row" data-det="suporte" aria-haspopup="dialog">
           <svg class="i"><use href="#i-life"/></svg>
           <span class="row-name">suporte-e-adocao</span>
-          <span class="row-body"><span class="row-text">Dei suporte no go-live do CloseCare e orientei lideranças. Faço a ponte entre quem usa e a área técnica.</span><span class="row-meta"><span>Suporte SaaS</span><span>go-live</span></span></span>
-          <span></span>
-        </div></li>
+          <span class="row-body"><span class="row-text">Dei suporte no go-live do CloseCare e orientei lideranças. Faço a ponte entre quem usa e a área técnica.</span><span class="row-meta"><span>Suporte SaaS</span><span>go-live</span><span class="more">Ver detalhes</span></span></span>
+          <svg class="i go"><use href="#i-chev"/></svg>
+        </button></li>
       </ol>
     </section>
 
@@ -581,15 +775,16 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
         <p class="s-kicker"><svg class="i"><use href="#i-users"/></svg>Escritório de agentes</p>
         <h2 id="escritorio-title">Uma equipe de agentes, <em>com decisão humana.</em></h2>
         <p class="s-note">Uma estrutura para tirar mais da IA com menos desperdício: agentes do Claude Code com papel, permissões e verificação próprios, uma memória compartilhada que entrega só o contexto necessário e um escritório em pixel art que mostra quem está trabalhando.</p>
+        <p class="s-act"><button type="button" class="btn" data-det="escritorio" aria-haspopup="dialog">Ver o escritório em detalhe<svg class="i i-sm"><use href="#i-chev"/></svg></button></p>
       </div>
 
       <div class="keynums" data-reveal>
         <div><b>20</b><span>agentes com ficha, permissões e verificação real</span></div>
-        <div><b>9</b><span>frentes, cada uma com sua sala</span></div>
-        <div><b>12/12</b><span>acertos da busca em perguntas reais</span></div>
-        <div><b>~95%</b><span>menos contexto: ~200 a 580 tokens contra ~10 a 11 mil</span></div>
-        <div><b>0 a 2 ms</b><span>por consulta na memória</span></div>
-        <div><b>64</b><span>testes automáticos do serviço e da memória</span></div>
+        <div><b>12</b><span>ambientes: 9 frentes com mesas, recepção, terraço e filial do Codex</span></div>
+        <div><b>11/12</b><span>acertos da busca em perguntas reais</span></div>
+        <div><b>~96%</b><span>menos contexto por consulta à memória, não do consumo total: em média ~490 tokens contra ~14 mil</span></div>
+        <div><b>0 a 3 ms</b><span>por consulta na memória</span></div>
+        <div><b>168</b><span>testes automáticos do escritório</span></div>
       </div>
 
       <ol class="flow" aria-label="Fluxo de um pedido" data-reveal>
@@ -600,15 +795,33 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
         <li class="human"><div><b>Aprovação humana</b><span>publicar, enviar ou fazer commit só com o meu "sim"</span></div></li>
       </ol>
 
+      <div class="mix" data-reveal>
+        <p class="mix-kicker"><svg class="i"><use href="#i-spark"/></svg>Mescla de modelos</p>
+        <h3>Dois modelos, uma equipe: o Claude coordena, o Codex executa</h3>
+        <div class="mix-grid">
+          <div class="mix-col mix-a"><h4>Claude</h4><p class="mix-role">Coordena, decide e confere</p><p>Entende o pedido, divide o trabalho, escolhe o que vai para o Codex e revisa tudo antes de eu aceitar.</p></div>
+          <div class="mix-mid" aria-hidden="true"><span>tarefa fechada</span><i class="mx"></i><span>revisão do Claude</span></div>
+          <div class="mix-col mix-b"><h4>Codex, da OpenAI</h4><p class="mix-role">Executa tarefas fechadas</p><p>Recebe só o que tem arquivos e critério de pronto definidos, sem segredo nem dado pessoal, e trabalha numa cópia separada do repositório (git worktree).</p></div>
+        </div>
+        <p class="mix-prof-t">8 perfis de trabalho escolhem entre 4 modelos, conforme o tipo de tarefa</p>
+        <ul class="mix-prof"><li>execução</li><li>simples</li><li>complexo</li><li>bug</li><li>revisão</li><li>crítico</li><li>visual</li><li>mecânico</li></ul>
+        <dl class="mix-nums">
+          <div><dt>23</dt><dd>execuções do Codex em 06/12/2026</dd></div>
+          <div><dt>23</dt><dd>concluídas</dd></div>
+          <div><dt>~1/3</dt><dd>dos tokens do dia</dd></div>
+        </dl>
+        <p class="mix-foot">O painel acompanha os limites de uso do Claude e do Codex, gera o relatório diário e mostra propostas de melhoria que eu aprovo pelo celular, com notificação.</p>
+      </div>
+
       <ul class="arch">
         <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-notes"/></svg></span><h3>Second brain</h3></div><p>Notas em Markdown com origem verificável em cada registro. Decisão só vale com aprovação comprovada; o resto fica como proposta.</p><p class="metric"><b>65</b> decisões vigentes · <b>106</b> aprendizados</p></li>
         <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-plug"/></svg></span><h3>Memória via MCP</h3></div><p>Um servidor MCP próprio entrega a memória a cada agente, com o projeto fixado pelo contexto confiável, nunca pelo modelo.</p><p class="metric"><b>11</b> projetos no inventário</p></li>
-        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-search"/></svg></span><h3>Busca FTS5 (RAG)</h3></div><p>Busca por texto filtrada por projeto. Na avaliação não houve falha de significado, então não precisei de busca semântica.</p><p class="metric"><b>12/12</b> · <b>0 a 2 ms</b> por consulta</p></li>
+        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-search"/></svg></span><h3>Busca FTS5 (RAG)</h3></div><p>Busca por texto filtrada por projeto. O único erro da avaliação foi um sinônimo (“nodejs” no lugar de “Node”), o ponto em que uma busca semântica ajudaria. Por ora, não a implementei.</p><p class="metric"><b>11/12</b> · <b>0 a 3 ms</b> por consulta</p></li>
         <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-db"/></svg></span><h3>Banco operacional SQLite</h3></div><p>Pontos de retomada derivados do diário de eventos, backup com verificação de integridade e restauração.</p><p class="metric">testado com <b>4</b> processos gravando ao mesmo tempo</p></li>
-        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-hook"/></svg></span><h3>Ganchos viram eventos</h3></div><p>Os ganchos do Claude Code alimentam o escritório: quem é chamado vai até a mesa, digita e volta.</p><p class="metric">Phaser 3.90 · <b>9</b> salas</p></li>
+        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-hook"/></svg></span><h3>Ganchos viram eventos</h3></div><p>Os ganchos do Claude Code alimentam o escritório: quem é chamado vai até a mesa, digita e volta.</p><p class="metric">Phaser 3.90 · <b>12</b> ambientes</p></li>
         <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-shield"/></svg></span><h3>Fichas e permissões</h3></div><p>Ferramentas, pastas e comandos por agente. Fora da ficha é negado; o resto pede autorização e, sem resposta, é negado.</p><p class="metric">sem resposta em <b>10 min</b>, negado</p></li>
-        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-gauge"/></svg></span><h3>Consumo e economia de tokens</h3></div><p>Painel lê os registros do Claude Code e do Codex. economia-tokens faz o relatório diário; laboratorio testa novas economias.</p><p class="metric">placar ao vivo na sala de Otimização</p></li>
-        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-clock"/></svg></span><h3>Rotinas: saúde e treino</h3></div><p>sentinela confere serviços, repositórios e sites. curadoria e instrucao trazem novidades e propõem treinos para eu aprovar.</p><p class="metric">sentinela às <b>09:05</b> e <b>18:05</b></p></li>
+        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-gauge"/></svg></span><h3>Consumo e economia de tokens</h3></div><p>Painel lê os registros do Claude Code e do Codex. Um agente faz o relatório diário e outro testa novas formas de economizar.</p><p class="metric">placar ao vivo na sala de Otimização</p></li>
+        <li class="ac" data-reveal><div class="ac-top"><span class="tile"><svg class="i"><use href="#i-clock"/></svg></span><h3>Rotinas: saúde e treino</h3></div><p>Um agente confere serviços, repositórios e sites. Outros dois trazem novidades e propõem treinos para eu aprovar.</p><p class="metric">conferência às <b>09:05</b> e <b>18:05</b></p></li>
       </ul>
 
       <figure class="office-fig" data-reveal>
@@ -621,40 +834,40 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
           <span class="rp rp-agentlab" aria-hidden="true"></span>
           <div>
             <h3>O modelo é aberto: <code>agent-lab</code></h3>
-            <p>Monte a sua própria equipe de agentes do Claude Code, com fichas, permissões aprovadas por você e o escritório em pixel art. 8 papéis, 39 testes, licença MIT.</p>
+            <p>Monte a sua própria equipe de agentes do Claude Code, com fichas, permissões aprovadas por você e o escritório em pixel art, a partir de um arquivo de especificação (instalador 0.2.0). 8 papéis, 81 testes, licença MIT.</p>
           </div>
         </div>
-        <a class="btn btn-ink" href="https://github.com/fons3s/agent-lab" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a>
+        <div class="cta-act"><button type="button" class="btn" data-det="agent-lab" aria-haspopup="dialog">Ver detalhes<svg class="i i-sm"><use href="#i-chev"/></svg></button><a class="btn btn-ink" href="https://github.com/fons3s/agent-lab" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a></div>
       </div>
     </section>
 
     <section class="section wide" id="codigo" aria-labelledby="codigo-title">
       <div class="s-head">
         <p class="s-kicker"><svg class="i"><use href="#i-code"/></svg>Código aberto</p>
-        <h2 id="codigo-title">Código que já <em>roda em produção.</em></h2>
-        <p class="s-note">Versões anonimizadas de projetos em uso, abertas no GitHub sob licença MIT. Sem dados, nomes ou endereços reais: só a arquitetura e o código.</p>
+        <h2 id="codigo-title">Código que você <em>pode ler.</em></h2>
+        <p class="s-note">Versões anonimizadas, abertas no GitHub sob licença MIT. A esteira está em uso diário, a plataforma é um protótipo com dados fictícios e o agent-lab é um modelo aberto. Sem dados, nomes ou endereços reais: só a arquitetura e o código.</p>
       </div>
       <div class="repo-grid">
-        <article class="repo-card" data-reveal>
+        <article class="repo-card" data-reveal data-det="plataforma">
           <div class="repo-top"><span class="rp rp-plataforma" aria-hidden="true"></span><span class="repo-badge">CÓDIGO ABERTO · MIT</span></div>
           <h3>plataforma-movimentacoes</h3>
           <p>Aplicação web para movimentações de cargos e salários: um registro por caso, mesa de análise com memória de cálculo, filas por área e oito perfis de acesso com restrição por campo.</p>
           <dl class="repo-stats"><div><dt>Linguagem</dt><dd>JavaScript (ESM)</dd></div><div><dt>Testes</dt><dd>123</dd></div><div><dt>Dependências</dt><dd>Nenhuma</dd></div></dl>
-          <a class="btn btn-sm" href="https://github.com/fons3s/plataforma-movimentacoes" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a>
+          <div class="repo-act"><button type="button" class="btn btn-sm btn-ink" data-det="plataforma" aria-haspopup="dialog">Ver detalhes<svg class="i i-sm"><use href="#i-chev"/></svg></button><a class="btn btn-sm" href="https://github.com/fons3s/plataforma-movimentacoes" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a></div>
         </article>
-        <article class="repo-card" data-reveal>
+        <article class="repo-card" data-reveal data-det="esteira">
           <div class="repo-top"><span class="rp rp-esteira" aria-hidden="true"></span><span class="repo-badge">CÓDIGO ABERTO · MIT</span></div>
           <h3>esteira-movimentacoes</h3>
           <p>Esteira em Google Sheets que leva cada caso do formulário às centrais SESMT, PCO e ADP: fila durável, chave por CPF, repasse com exceção registrada e diagnósticos só de leitura.</p>
           <dl class="repo-stats"><div><dt>Linguagem</dt><dd>Apps Script</dd></div><div><dt>Módulos</dt><dd>37</dd></div><div><dt>Funções</dt><dd>330</dd></div></dl>
-          <a class="btn btn-sm" href="https://github.com/fons3s/esteira-movimentacoes" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a>
+          <div class="repo-act"><button type="button" class="btn btn-sm btn-ink" data-det="esteira" aria-haspopup="dialog">Ver detalhes<svg class="i i-sm"><use href="#i-chev"/></svg></button><a class="btn btn-sm" href="https://github.com/fons3s/esteira-movimentacoes" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a></div>
         </article>
-        <article class="repo-card wide-card" data-reveal>
+        <article class="repo-card wide-card" data-reveal data-det="agent-lab">
           <div class="repo-top"><span class="rp rp-agentlab" aria-hidden="true"></span><span class="repo-badge">CÓDIGO ABERTO · MIT</span></div>
           <h3>agent-lab</h3>
-          <p>Modelo neutro para orquestrar uma equipe de agentes do Claude Code: servidor MCP que submete cada permissão à aprovação, ganchos que observam as sessões do terminal, diário de eventos com métricas de desempenho, acesso remoto pareado e um escritório em pixel art.</p>
-          <dl class="repo-stats"><div><dt>Linguagem</dt><dd>JavaScript (Node)</dd></div><div><dt>Testes</dt><dd>39</dd></div><div><dt>Dependências</dt><dd>Nenhuma</dd></div></dl>
-          <a class="btn btn-sm" href="https://github.com/fons3s/agent-lab" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a>
+          <p>Modelo neutro para orquestrar uma equipe de agentes do Claude Code: servidor MCP que submete cada permissão à aprovação, ganchos que observam as sessões do terminal, diário de eventos com métricas de desempenho, acesso remoto pareado, um escritório em pixel art e um instalador que monta tudo a partir de um arquivo de especificação (0.2.0).</p>
+          <dl class="repo-stats"><div><dt>Linguagem</dt><dd>JavaScript (Node)</dd></div><div><dt>Testes</dt><dd>81</dd></div><div><dt>Dependências</dt><dd>Nenhuma</dd></div></dl>
+          <div class="repo-act"><button type="button" class="btn btn-sm btn-ink" data-det="agent-lab" aria-haspopup="dialog">Ver detalhes<svg class="i i-sm"><use href="#i-chev"/></svg></button><a class="btn btn-sm" href="https://github.com/fons3s/agent-lab" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Ver no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a></div>
         </article>
       </div>
     </section>
@@ -676,7 +889,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
             <ul class="ticks">
               <li>Criei uma esteira em Apps Script que leva cada caso até SESMT, PCO e ADP sem perder nenhum. Está <b>em uso diário</b>.</li>
               <li>Desenhei a plataforma de movimentações: um registro por caso, filas por área, oito perfis de acesso e <span class="num">123</span> testes.</li>
-              <li>Na migração para a Gupy, li a API e o JSON e montei painéis. Foram <span class="num">10 mil+</span> candidaturas processadas em 20 dias.</li>
+              <li>Na migração para a Gupy, apoiei a ponte entre operação e TI e li a API e o JSON para montar painéis. Os fluxos com IA que acompanhei na validação processaram <span class="num">10 mil+</span> candidaturas em 20 dias.</li>
               <li>No fluxo de validação acompanhado, <span class="num">40%</span> de mais de 5 mil documentos passaram sem revisão manual, cerca de <span class="num">50 h</span> poupadas.</li>
               <li>Mantenho painéis de prazos e SLAs no Looker Studio.</li>
             </ul>
@@ -794,6 +1007,27 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   </footer>
 </div>
 
+<dialog class="det" id="det">
+  <div class="det-bar">
+    <button type="button" class="btn btn-sm det-nav" id="det-prev" aria-label="Projeto anterior"><svg class="i i-sm"><use href="#i-left"/></svg><span class="det-nav-t">Anterior</span></button>
+    <span class="det-count" id="det-count" aria-live="polite"></span>
+    <button type="button" class="btn btn-sm det-nav" id="det-next" aria-label="Próximo projeto"><span class="det-nav-t">Próximo</span><svg class="i i-sm"><use href="#i-chev"/></svg></button>
+    <button type="button" class="btn btn-sm btn-ink det-close" id="det-close"><svg class="i i-sm"><use href="#i-close"/></svg>Fechar</button>
+  </div>
+  <div class="det-scroll" id="det-scroll">
+<article class="dp dp-ohto" data-d="ohto" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Núcleo em teste · v0.5</span></p><h2 class="dp-title" id="dt-ohto" tabindex="-1">OHTO: um assistente pessoal que protege os seus dados</h2><p class="dp-impact">Um assistente com voz, memória e pesquisa em que nada sai do meu computador sem passar por uma única porta, vigiada.</p><dl class="dp-nums"><div><dt>1</dt><dd>saída de rede, só HTTPS e só para destinos da lista</dd></div><div><dt>0</dt><dd>dependências externas no servidor Core</dd></div><div><dt>3</dt><dd>chaves de liga e desliga: IA, pesquisa e voz</dd></div></dl></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>O desafio do projeto: dar a um assistente voz, memória e pesquisa sem perder o controle sobre o que sai do computador.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Escrevi o Core, um servidor local em Python e sem dependências, como o único caminho entre os meus dados e a IA.</li><li>Antes de qualquer envio, uma blindagem troca dados pessoais (e-mail, CPF, telefone, senhas, chaves) por marcadores e restaura na resposta.</li><li>Cada saída (IA, pesquisa, voz) tem uma chave que eu ligo e desligo, um teto diário opcional e um registro do texto exato que saiu.</li><li>O agente propõe o que muda algo e só executa o que eu aprovar, com desfazer.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-gate"><ol class="gate"><li class="nd"><b>Você</b><span>voz ou texto</span></li><li class="nd nd-core"><b>Core local, em Python</b><ul><li>Valida o pedido</li><li>Troca dados pessoais por marcadores</li><li>Confere a permissão</li><li>Registra o que saiu</li></ul></li><li class="nd"><b>Saída de rede única</b><span>só HTTPS, só destinos da lista</span></li><li class="nd"><b>IA, pesquisa e voz</b><span>serviços externos, cada um com a sua chave</span></li></ol><div class="nd nd-wide"><b>Memória local</b><span>SQLite no meu computador, com cópias automáticas</span></div></div><p class="dg-cap">O Core valida, protege, confere a permissão e só então fala com o exterior.</p></section><section class="dp-res"><h3>Resultado</h3><p>Um núcleo que roda no meu computador, com voz, memória e pesquisa, e que mostra o que saiu. O controle tem um preço: nesta versão há uma conta por Core e a camada gratuita do provedor de IA tem cotas pequenas, então não uso dados da empresa.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Projeto, desenvolvimento e testes, em parceria com agentes de IA.</dd></div><div><dt>Situação</dt><dd>Núcleo em teste, versão 0.5. Ainda faltam contas por pessoa, o agente no computador e o app no celular.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Python</li><li>SQLite</li><li>HTTPS</li><li>JavaScript</li><li>Provedor de IA trocável (Gemini por padrão)</li></ul></section><footer class="dp-foot"><p class="dp-priv">Código privado</p></footer></article>
+<article class="dp dp-ohto-corp" data-d="ohto-corp" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Protótipo com dados fictícios · v0.16</span></p><h2 class="dp-title" id="dt-ohto-corp" tabindex="-1">OHTO Corp: recrutamento por conversa</h2><p class="dp-impact">O recrutador pede em linguagem natural e a plataforma age em lote sobre a esteira de candidaturas, com desfazer.</p><dl class="dp-nums"><div><dt>150 mil</dt><dd>candidaturas simuladas</dd></div><div><dt>1.300</dt><dd>vagas simuladas</dd></div><div><dt>11</dt><dd>etapas na esteira</dd></div><div><dt>270+</dt><dd>testes automáticos</dd></div></dl></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>A pergunta do projeto: e se o recrutador pudesse pedir o que precisa em linguagem natural, em vez de refazer filtros e movimentos a cada tela?</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Montei uma esteira de 11 etapas sobre uma base simulada de 150 mil candidaturas e 1.300 vagas.</li><li>O OHTO guarda os critérios entre as mensagens, então o recrutador refina o pedido como numa conversa.</li><li>Incluí ações em lote com desfazer e tarefas recorrentes.</li><li>A plataforma monta indicadores com gráfico, parecer e relatório, e a execução é controlada por políticas.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-chat"><ol class="dg-row dg-row4"><li class="nd"><b>Pedido</b><span>em linguagem natural</span></li><li class="nd"><b>Critérios</b><span>acumulados entre as mensagens</span></li><li class="nd hot"><b>Ação em lote</b><span>sobre as candidaturas da esteira</span></li><li class="nd"><b>Desfazer</b><span>volta ao estado anterior</span></li></ol><p class="cells-t">Esteira de 11 etapas</p><ol class="cells" role="img" aria-label="Esteira de 11 etapas, numeradas de 1 a 11"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li></ol></div><p class="dg-cap">Do pedido em texto ao lote executado, e desfeito se for preciso.</p></section><section class="dp-res"><h3>Resultado</h3><p>Um protótipo navegável que mostra o fluxo inteiro, com mais de 270 testes automáticos. Como a base é simulada, não há resultado de recrutamento real para citar.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Produto, arquitetura e desenvolvimento do protótipo.</dd></div><div><dt>Situação</dt><dd>Protótipo com dados fictícios, versão 0.16. Todas as candidaturas e vagas são simuladas.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>IA em linguagem natural</li><li>Políticas de execução</li></ul></section><footer class="dp-foot"><p class="dp-priv">Código privado</p></footer></article>
+<article class="dp dp-ohto-dev" data-d="ohto-dev" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Painel interno da equipe de desenvolvimento</span></p><h2 class="dp-title" id="dt-ohto-dev" tabindex="-1">OHTO Dev: a central de desenvolvimento do ecossistema</h2><p class="dp-impact">Uma equipe de oito agentes especialistas toca cada mudança, e nenhuma é publicada sem a aprovação de uma pessoa.</p><dl class="dp-nums"><div><dt>8</dt><dd>agentes especialistas</dd></div><div><dt>7</dt><dd>áreas de painel: visão geral, operação, fila, entregas, segurança, custos e negócio</dd></div><div><dt>1</dt><dd>aprovação humana antes de publicar</dd></div></dl></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Quando vários agentes de IA mexem no código, o risco é uma mudança entrar sem que ninguém a confira.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Defini oito papéis (coordenação, dados, interface, linguagem, integrações, segurança, testes e entrega), cada um com o seu escopo.</li><li>Cada mudança é planejada, implementada, testada e revisada antes de chegar até mim.</li><li>A central mostra o andamento: saúde, filas de necessidades, entregas com risco e revisão, segurança e custos.</li><li>No fluxo de entrega, o pacote ganha uma impressão digital SHA-256, e a aprovação deixa de valer se o conteúdo mudar.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-team"><ol class="dg-row dg-row5"><li class="nd"><b>Planejar</b><span>a coordenação divide o trabalho</span></li><li class="nd"><b>Implementar</b><span>especialistas escrevem o código</span></li><li class="nd"><b>Testar</b><span>os testes conferem a mudança</span></li><li class="nd"><b>Revisar</b><span>segurança e revisão</span></li><li class="nd human"><b>Aprovação humana</b><span>só então publica</span></li></ol><p class="dg-sub">Os oito papéis</p><ul class="roles"><li>Coordenação</li><li>Dados</li><li>Interface</li><li>Linguagem</li><li>Integrações</li><li>Segurança</li><li>Testes</li><li>Entrega</li></ul></div><p class="dg-cap">Quem implementa não é quem aprova: a última palavra é humana.</p></section><section class="dp-res"><h3>Resultado</h3><p>Um processo em que quem implementa não é quem aprova. Os painéis de demonstração usam dados sintéticos, sem cliente ou serviço real conectado; login da equipe e publicação real ainda estão por construir.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Desenho do processo e dos papéis, e desenvolvimento da central.</dd></div><div><dt>Situação</dt><dd>Ferramenta interna, só para a equipe de desenvolvimento. Não é distribuída nem instalada por usuários.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>JavaScript</li><li>Gráficos SVG</li><li>Testes em Node, sem dependências</li><li>SHA-256</li><li>Agentes de IA</li></ul></section><footer class="dp-foot"><p class="dp-priv">Código privado</p></footer></article>
+<article class="dp dp-plataforma" data-d="plataforma" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Protótipo com dados fictícios</span><span class="dp-repo">plataforma-movimentacoes</span></p><h2 class="dp-title" id="dt-plataforma" tabindex="-1">Plataforma de movimentações de cargos e salários</h2><p class="dp-impact">Do pedido à carta, cada caso vive num registro único, com análise, histórico e a fila de cada área.</p><dl class="dp-nums"><div><dt>30 min</dt><dd>de análise por caso, entre telas, antes da plataforma</dd></div><div><dt>8</dt><dd>perfis de acesso, com restrição por campo</dd></div><div><dt>123</dt><dd>testes automáticos</dd></div><div><dt>0</dt><dd>dependências</dd></div></dl></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Cada movimentação levava até 30 minutos de análise, pulando entre telas diferentes para reunir o que era preciso decidir.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Desenhei a aplicação em torno de um registro por caso, com documentos, histórico e protocolo por tipo e ano.</li><li>Criei a mesa de análise com memória de cálculo: diferenças salariais e de benefícios, retroativo e simulação sem gravar.</li><li>Montei filas por área (a trabalhar, com pendência, prazo vencido, concluídas), com o prazo da área separado do prazo do caso.</li><li>Defini oito perfis de acesso com restrição por caso e por campo; PCO e SESMT, por exemplo, não recebem valores salariais.</li><li>Escrevi 123 testes com o executor nativo do Node.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-steps"><ol class="steps"><li class="st "><i>1</i><b>Requisitante</b><span>abre o caso</span></li><li class="st "><i>2</i><b>Análise</b><span>estudo e memória de cálculo</span></li><li class="st dash"><i>3</i><b>Regional</b><span>se solicitada: aprova ou devolve</span></li><li class="st "><i>4</i><b>SESMT</b><span>atestado de saúde (ASO)</span></li><li class="st "><i>5</i><b>PCO</b><span>alocação</span></li><li class="st "><i>6</i><b>ADP</b><span>folha de pagamento</span></li><li class="st hot"><i>7</i><b>Carta</b><span>impressão ou PDF</span></li></ol><p class="back">Devoluções voltam à análise, com justificativa no histórico.</p></div><p class="dg-cap">Cada área confirma a própria etapa; o caso só avança quando ela confirma.</p></section><section class="dp-res"><h3>Resultado</h3><p>Um protótipo completo, navegável e testado, que leva o caso do requisitante até a carta. Os dados são de demonstração e ficam no navegador; login, banco central e integração com a folha estão fora desta versão.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Desenho do fluxo e das regras, e desenvolvimento do código.</dd></div><div><dt>Situação</dt><dd>Protótipo com dados fictícios. Versão anonimizada, aberta no GitHub sob licença MIT.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>JavaScript (ESM)</li><li>HTML</li><li>CSS</li><li>Node 22, para os testes</li><li>Armazenamento no navegador</li></ul></section><footer class="dp-foot"><a class="btn btn-ink" href="https://github.com/fons3s/plataforma-movimentacoes" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Abrir no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a></footer></article>
+<article class="dp dp-esteira" data-d="esteira" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Em uso diário</span><span class="dp-repo">esteira-movimentacoes</span></p><h2 class="dp-title" id="dt-esteira" tabindex="-1">Esteira automática de movimentações de pessoal</h2><p class="dp-impact">Várias equipes editando as mesmas planilhas, e nenhum caso se perde no caminho até SESMT, PCO e ADP.</p><dl class="dp-nums"><div><dt>37</dt><dd>módulos</dd></div><div><dt>330</dt><dd>funções</dd></div><div><dt>3</dt><dd>centrais de trabalho: SESMT, PCO e ADP</dd></div></dl></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Várias equipes editavam as mesmas planilhas ao mesmo tempo, e um caso podia travar ou se perder entre uma área e outra.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Montei uma fila durável: as respostas do formulário só saem da fila depois de processadas, com nova tentativa se falhar.</li><li>Cada caso recebe uma chave (CPF mais sequencial), usada em todas as planilhas para achar sempre a mesma linha.</li><li>Escrevi as regras de repasse entre centrais, e qualquer exceção exige motivo registrado.</li><li>Criei filas de sincronização para edições feitas com a esteira ocupada e verificações só de leitura para diagnosticar a instalação.</li><li>Regras de corte (dias 8 e 15, troca de empresa) definem a competência de cada caso.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-metro"><ol class="metro"><li class="mt "><b>Formulário</b><span>o caso entra e recebe uma chave CPF-sequencial</span></li><li class="mt "><b>REQUISIÇÕES</b><span>fila durável, com nova tentativa; nada é apagado enquanto espera</span></li><li class="mt "><b>Principal e Estudos</b><span>análise na planilha principal</span></li><li class="mt gt"><b>SESMT</b><span>concluído, libera a PCO</span></li><li class="mt gt"><b>PCO</b><span>alocado, libera o ADP</span></li><li class="mt "><b>ADP</b><span>folha de pagamento</span></li><li class="mt end"><b>Conclusão e histórico</b><span>o resultado volta à planilha de origem</span></li></ol><p class="back">Fora dessas condições, o repasse só acontece com exceção registrada e motivo.</p></div><p class="dg-cap">Cada central confirma a própria etapa antes de liberar a seguinte.</p></section><section class="dp-res"><h3>Resultado</h3><p>A esteira está em uso diário no meu trabalho. Cada caso segue até a conclusão sem se perder, e as exceções ficam registradas com o motivo.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Autoria da esteira e da documentação.</dd></div><div><dt>Situação</dt><dd>Em uso diário. A versão aberta, sob licença MIT, não tem dados, nomes nem endereços reais.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Google Apps Script (V8)</li><li>Google Sheets</li><li>Google Forms</li><li>Google Drive</li></ul></section><footer class="dp-foot"><a class="btn btn-ink" href="https://github.com/fons3s/esteira-movimentacoes" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Abrir no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a></footer></article>
+<article class="dp dp-gupy" data-d="gupy" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Projeto da operação · apoio</span></p><h2 class="dp-title" id="dt-gupy" tabindex="-1">Dados e painéis na migração para a Gupy</h2><p class="dp-impact">Fui a ponte entre a operação e a TI na migração para a Gupy e transformei os retornos da plataforma em painéis de recrutamento e admissão.</p><dl class="dp-nums"><div><dt>10 mil+</dt><dd>candidaturas em 20 dias, em fluxos validados com IA</dd></div><div><dt>5.000+</dt><dd>documentos no fluxo de validação</dd></div><div><dt>40%</dt><dd>validados sem revisão manual</dd></div><div><dt>~50 h</dt><dd>de revisão poupadas</dd></div></dl><p class="dp-note">São números da operação que acompanhei, não resultado só meu.</p></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Na migração para a Gupy, a operação e a TI precisavam se entender sobre fluxos e dados. Meu lugar foi o meio do caminho.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Apoiei a migração como ponte entre a operação e a TI.</li><li>Acompanhei a validação de fluxos com IA que processaram mais de 10 mil candidaturas em 20 dias.</li><li>Acompanhei um fluxo de validação de mais de 5.000 documentos.</li><li>Li os retornos da API e as estruturas JSON para montar painéis de recrutamento e admissão no Looker Studio.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-pipe"><ol class="dg-row dg-row3"><li class="nd"><b>API da Gupy</b><span>retornos em JSON</span></li><li class="nd"><b>Leitura e organização</b><span>eu leio a estrutura e organizo os dados</span></li><li class="nd hot"><b>Looker Studio</b><span>painéis de recrutamento e admissão</span></li></ol><div class="split"><p class="split-t">Fluxo de validação acompanhado: mais de 5.000 documentos</p><div class="bar" role="img" aria-label="Barra: 40% dos documentos validados sem revisão manual, o restante em outra faixa"><span class="bar-a">40%</span><span class="bar-b"></span></div><p class="split-l"><span><i class="sw a"></i>validados sem revisão manual</span><span><i class="sw b"></i>demais documentos</span></p></div></div><p class="dg-cap">Dados da plataforma viram painéis; a barra mostra o que o fluxo de validação resolveu sem revisão manual.</p></section><section class="dp-res"><h3>Resultado</h3><p>Os dados de recrutamento e admissão, que chegavam como retornos de API e JSON, passaram a ser lidos em painéis no Looker Studio. No fluxo de validação acompanhado, 40% dos documentos passaram sem revisão manual, cerca de 50 horas de revisão poupadas.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Apoio à migração e construção dos painéis.</dd></div><div><dt>Situação</dt><dd>Trabalho na empresa, sem repositório público.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Looker Studio</li><li>API e JSON</li></ul></section><footer class="dp-foot"><p class="dp-priv">Código privado</p></footer></article>
+<article class="dp dp-indicadores" data-d="indicadores" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Em uso e em manutenção</span></p><h2 class="dp-title" id="dt-indicadores" tabindex="-1">Painéis de prazos e SLAs</h2><p class="dp-impact">Prazos e SLAs que ficavam espalhados passam a aparecer num painel que mostra onde o processo atrasa.</p></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Prazos e SLAs ficavam espalhados, e era difícil enxergar em que etapa o processo atrasava.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Criei painéis interativos no Looker Studio para acompanhar KPIs e SLAs.</li><li>Organizei a leitura para que o atraso apareça na etapa em que acontece.</li><li>Mantenho os painéis: ajusto indicadores e fontes quando o processo muda.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-sla"><div class="sla" role="img" aria-label="Ilustração: três etapas de um processo medidas contra a linha do SLA; a terceira passa da linha"><div class="sla-row"><span>Etapa A</span><div class="sla-body"><div class="sla-track"><i style="--w:38%"></i></div></div></div><div class="sla-row"><span>Etapa B</span><div class="sla-body"><div class="sla-track"><i style="--w:62%"></i></div></div></div><div class="sla-row over"><span>Etapa C</span><div class="sla-body"><div class="sla-track"><i style="--w:94%"></i></div><em>passou do prazo</em></div></div><p class="sla-key">A linha pontilhada é o SLA</p></div></div><p class="dg-cap">Ilustração do conceito, sem dados reais: o painel destaca a etapa que passa do prazo.</p></section><section class="dp-res"><h3>Resultado</h3><p>Quem acompanha o processo passou a ter um painel interativo para ver onde ele atrasa.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Criação e manutenção dos painéis.</dd></div><div><dt>Situação</dt><dd>Em uso e em manutenção, dentro da empresa.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Looker Studio</li><li>KPIs</li><li>SLAs</li><li>Painéis interativos</li></ul></section><footer class="dp-foot"><p class="dp-priv">Código privado</p></footer></article>
+<article class="dp dp-suporte" data-d="suporte" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Suporte SaaS</span></p><h2 class="dp-title" id="dt-suporte" tabindex="-1">Suporte e adoção no go-live do CloseCare</h2><p class="dp-impact">Fui a ponte entre quem usa o sistema e a área técnica durante o go-live.</p></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Um sistema novo só vale se as pessoas passam a usá-lo, e isso depende de alguém que fale com os dois lados.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Dei suporte técnico e operacional durante o go-live.</li><li>Orientei lideranças operacionais.</li><li>Apoiei a adoção do sistema no dia a dia.</li><li>Levei dúvidas e problemas de quem usa para a área técnica.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-bridge"><div class="bridge"><div class="nd"><b>Quem usa</b><span>equipes e lideranças operacionais</span></div><span class="bx" aria-hidden="true"></span><div class="nd nd-c"><b>Eu</b><span>suporte técnico e operacional</span></div><span class="bx" aria-hidden="true"></span><div class="nd"><b>Área técnica</b><span>quem cuida do sistema</span></div></div><ul class="fr"><li>Go-live</li><li>Orientação a lideranças</li><li>Apoio à adoção</li></ul></div><p class="dg-cap">Eu fico no meio: o que acontece na operação chega à área técnica, e a resposta volta.</p></section><section class="dp-res"><h3>Resultado</h3><p>O go-live teve alguém dedicado a conectar usuários e área técnica.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Suporte técnico e operacional.</dd></div><div><dt>Situação</dt><dd>Trabalho realizado no Grupo GR.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Suporte SaaS</li><li>Go-live</li><li>Orientação a lideranças</li><li>Adoção</li></ul></section></article>
+<article class="dp dp-escritorio" data-d="escritorio" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Em uso no meu dia a dia</span></p><h2 class="dp-title" id="dt-escritorio" tabindex="-1">Escritório de agentes de IA</h2><p class="dp-impact">Uma equipe de 20 agentes que divide o trabalho entre dois modelos de IA, lembra do que importa e só publica com o meu sim.</p><dl class="dp-nums"><div><dt>20</dt><dd>agentes com ficha e verificação</dd></div><div><dt>12</dt><dd>ambientes no escritório em pixel art</dd></div><div><dt>~96%</dt><dd>menos contexto por consulta à memória</dd></div><div><dt>11/12</dt><dd>acertos da busca em perguntas reais</dd></div><div><dt>23/23</dt><dd>execuções do Codex concluídas em 06/12/2026</dd></div><div><dt>168</dt><dd>testes automáticos</dd></div></dl></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Usar IA no desenvolvimento do dia a dia gasta muitos tokens, perde o contexto entre sessões e exige olhar de perto a cada passo.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Montei 20 agentes do Claude Code com ficha, permissões e verificação, organizados em 9 frentes.</li><li>Criei uma memória compartilhada (notas em Markdown, servidor MCP, busca FTS5 e SQLite) que entrega a cada agente só o contexto de que precisa.</li><li>Passei as tarefas fechadas para o Codex, que trabalha numa cópia separada do repositório; o Claude revisa antes de eu aceitar.</li><li>Fiz um escritório em pixel art que mostra quem está trabalhando e um painel com limites de uso, relatório diário e propostas de melhoria que eu aprovo pelo celular.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-lanes"><ol class="lanes"><li class="nd"><b>Pedido</b><span>pelo terminal, pelo escritório ou por uma rotina</span></li><li class="nd"><b>Coordenação</b><span>o Claude entende, divide e decide</span></li><li class="lane2"><div class="nd lane-a"><b>Especialistas</b><span>agentes do Claude, cada um na sua ficha</span></div><div class="nd lane-b"><b>Codex, da OpenAI</b><span>tarefa fechada, numa cópia separada do repositório</span></div></li><li class="nd"><b>Conferência</b><span>testes, segurança e revisão do Claude</span></li><li class="nd human"><b>Aprovação humana</b><span>só com o meu “sim”</span></li></ol><div class="nd nd-wide"><b>Memória compartilhada</b><span>cada agente recebe só o contexto de que precisa</span></div></div><p class="dg-cap">O Claude coordena e confere; o Codex executa o que é tarefa fechada. Nada é publicado sem aprovação humana.</p></section><section class="dp-res"><h3>Resultado</h3><p>Em média, cerca de 490 tokens por consulta à memória contra cerca de 14 mil, ou seja, ~96% menos contexto por consulta (não do consumo total). A busca acertou 11 de 12 perguntas reais, em 0 a 3 ms. Em 06/12/2026, o Codex fez 23 execuções, as 23 concluídas, cerca de um terço dos tokens do dia.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Arquitetura, desenvolvimento e operação do escritório, com os próprios agentes.</dd></div><div><dt>Situação</dt><dd>Em uso no meu dia a dia, com código privado. A versão aberta e neutra é o agent-lab.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Claude Code</li><li>Codex CLI</li><li>MCP</li><li>SQLite FTS5</li><li>Node</li><li>Phaser</li><li>Markdown</li></ul></section><footer class="dp-foot"><p class="dp-priv">Código privado</p></footer></article>
+<article class="dp dp-agent-lab" data-d="agent-lab" hidden><header class="dp-head"><p class="dp-kicker"><span class="dp-tag">Modelo aberto · MIT · instalador 0.2.0</span><span class="dp-repo">agent-lab</span></p><h2 class="dp-title" id="dt-agent-lab" tabindex="-1">agent-lab: monte a sua própria equipe de agentes</h2><p class="dp-impact">Você conta à sua IA como quer trabalhar, e o instalador monta equipe, telas, limites de autonomia e ferramentas.</p><dl class="dp-nums"><div><dt>81</dt><dd>testes, com um Claude falso, sem internet</dd></div><div><dt>8</dt><dd>papéis com ficha de 10 itens</dd></div><div><dt>4</dt><dd>níveis de autonomia</dd></div><div><dt>MIT</dt><dd>licença</dd></div></dl></header><div class="dp-cols"><section class="dp-sec"><h3>O problema</h3><p>Equipes de agentes pedem muitos ajustes: papéis, permissões, telas. Eu queria um ponto de partida neutro, em que a personalização fique fora do motor.</p></section><section class="dp-sec"><h3>O que eu fiz</h3><ul class="ticks"><li>Escrevi o instalador (0.2.0): a IA entrevista você, grava as escolhas num arquivo de especificação (spec) e o instalador monta o resto.</li><li>O serviço, em Node e sem dependências, roda o Claude Code em modo não interativo, um processo por estação, com fila e limite do plano.</li><li>Um servidor MCP de permissões transforma cada uso de ferramenta não aprovado num pedido de autorização no painel.</li><li>O nível de autonomia é aplicado pelo serviço a cada uso de ferramenta, e não por um texto no prompt.</li><li>Cada agente só trabalha depois de passar numa tarefa de verificação só de leitura.</li></ul></section></div><section class="dp-how"><h3>Como funciona</h3><div class="dg dg-lab"><ol class="dg-row dg-row4"><li class="nd"><b>Entrevista</b><span>a sua IA pergunta como você quer trabalhar</span></li><li class="nd"><b>Spec</b><span>um arquivo com as suas escolhas</span></li><li class="nd"><b>Plano</b><span>o instalador valida, mostra o plano e espera o seu “sim”</span></li><li class="nd hot"><b>Ambiente pronto</b><span>equipe, telas, limites de autonomia e ferramentas</span></li></ol><p class="dg-sub">Quatro níveis de autonomia</p><ol class="ladder"><li style="--k:1"><b>Só observa</b><span>lê o projeto</span></li><li style="--k:2"><b>Pergunta antes de escrever</b><span>o padrão</span></li><li style="--k:3"><b>Escreve na ficha</b><span>pergunta o resto</span></li><li style="--k:4"><b>Escreve na ficha e recusa o resto</b><span>sem perguntar</span></li></ol></div><p class="dg-cap">A personalização fica no spec, fora do motor, então atualizar o motor não a apaga.</p></section><section class="dp-res"><h3>Resultado</h3><p>Os 81 testes rodam em qualquer máquina. O instalador foi testado no Ubuntu (WSL); Windows, macOS e a instalação automática de alguns componentes ainda não passaram por teste real.</p></section><dl class="dp-meta"><div><dt>Meu papel</dt><dd>Autoria do projeto inteiro.</dd></div><div><dt>Situação</dt><dd>Modelo aberto, em teste, sob licença MIT.</dd></div></dl><section class="dp-tech"><h3>Tecnologias</h3><ul class="chips"><li>Node.js</li><li>JavaScript</li><li>Claude Code</li><li>MCP</li><li>Phaser 3</li><li>Eventos em tempo real (SSE)</li></ul></section><footer class="dp-foot"><a class="btn btn-ink" href="https://github.com/fons3s/agent-lab" target="_blank" rel="noopener noreferrer"><svg class="i i-sm"><use href="#i-github"/></svg>Abrir no GitHub<svg class="i i-sm"><use href="#i-out"/></svg></a></footer></article>
+  </div>
+</dialog>
+
 <script>
 (() => {
   const root = document.documentElement;
@@ -866,8 +1100,8 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "1.300": "1,300",
     "vagas ·": "openings ·",
     "testes": "tests",
-    "em uso interno": "in internal use",
-    "Oito agentes especialistas planejam, programam, testam e revisam cada mudança. Publicar depende de aprovação humana.": "Eight specialist agents plan, code, test and review every change. Publishing requires human approval.",
+    "visão da equipe de desenvolvimento": "development team view",
+    "A central interna de quem desenvolve o OHTO. Oito agentes especialistas planejam, programam, testam e revisam cada mudança, e publicar depende de aprovação humana.": "The internal hub for the people building OHTO. Eight specialist agents plan, code, test and review every change, and publishing requires human approval.",
     "Por baixo: RAG local sobre a memória, servidor MCP de permissões e monitoramento de desempenho.": "Under the hood: local RAG over the memory, an MCP permissions server and performance monitoring.",
     "No trabalho": "At work",
     "Cada caso levava até 30 minutos de análise entre telas. Criei uma aplicação web com um registro por caso, filas por área e oito perfis de acesso.": "Each case took up to 30 minutes of analysis across screens. I built a web application with one record per case, queues per area and eight access profiles.",
@@ -876,9 +1110,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "funções": "functions",
     "em uso diário": "in daily use",
     "gupy-dados": "gupy-data",
-    "Na migração para a Gupy, li os retornos da API e o JSON e montei painéis de recrutamento no Looker Studio.": "During the migration to Gupy, I read the API responses and JSON and built recruiting dashboards in Looker Studio.",
     "10 mil+": "10,000+",
-    "candidaturas em 20 dias": "applications in 20 days",
     "de 5.000+ documentos sem revisão manual": "of 5,000+ documents without manual review",
     "indicadores": "dashboards",
     "Prazos e SLAs ficavam espalhados. Construí e mantenho painéis que mostram onde o processo atrasa.": "Deadlines and SLAs were scattered. I built and maintain dashboards that show where the process slips.",
@@ -891,12 +1123,8 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "com decisão humana.": "with a human in the loop.",
     "Uma estrutura para tirar mais da IA com menos desperdício: agentes do Claude Code com papel, permissões e verificação próprios, uma memória compartilhada que entrega só o contexto necessário e um escritório em pixel art que mostra quem está trabalhando.": "A structure for getting more out of AI with less waste: Claude Code agents with their own role, permissions and verification, a shared memory that delivers only the context needed, and a pixel-art office that shows who is working.",
     "agentes com ficha, permissões e verificação real": "agents with a profile, permissions and real verification",
-    "frentes, cada uma com sua sala": "workstreams, each with its own room",
     "acertos da busca em perguntas reais": "search hits on real questions",
-    "menos contexto: ~200 a 580 tokens contra ~10 a 11 mil": "less context: ~200 to 580 tokens versus ~10,000 to 11,000",
-    "0 a 2 ms": "0 to 2 ms",
     "por consulta na memória": "per memory query",
-    "testes automáticos do serviço e da memória": "automated tests for the service and the memory",
     "Fluxo de um pedido": "Flow of a request",
     "Pedido": "Request",
     "pelo terminal, pelo escritório ou por uma rotina": "from the terminal, the office or a routine",
@@ -915,7 +1143,6 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "Um servidor MCP próprio entrega a memória a cada agente, com o projeto fixado pelo contexto confiável, nunca pelo modelo.": "A custom MCP server delivers the memory to each agent, with the project set by trusted context, never by the model.",
     "projetos no inventário": "projects in the inventory",
     "Busca FTS5 (RAG)": "FTS5 search (RAG)",
-    "Busca por texto filtrada por projeto. Na avaliação não houve falha de significado, então não precisei de busca semântica.": "Text search filtered by project. In the evaluation, no query missed because of meaning, so I didn't need semantic search.",
     "por consulta": "per query",
     "Banco operacional SQLite": "SQLite operational database",
     "Pontos de retomada derivados do diário de eventos, backup com verificação de integridade e restauração.": "Resume points derived from the event log, backup with integrity checking, and restore.",
@@ -923,28 +1150,20 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "processos gravando ao mesmo tempo": "processes writing at the same time",
     "Ganchos viram eventos": "Hooks become events",
     "Os ganchos do Claude Code alimentam o escritório: quem é chamado vai até a mesa, digita e volta.": "Claude Code hooks feed the office: whoever is called goes to their desk, types and comes back.",
-    "salas": "rooms",
     "Fichas e permissões": "Profiles and permissions",
     "Ferramentas, pastas e comandos por agente. Fora da ficha é negado; o resto pede autorização e, sem resposta, é negado.": "Tools, folders and commands per agent. Anything outside the profile is denied; the rest asks for authorization and, with no answer, is denied.",
     "sem resposta em": "no answer in",
     ", negado": ", denied",
     "Consumo e economia de tokens": "Token usage and savings",
-    "Painel lê os registros do Claude Code e do Codex. economia-tokens faz o relatório diário; laboratorio testa novas economias.": "A dashboard reads the Claude Code and Codex logs. economia-tokens produces the daily report; laboratorio tests new ways to save.",
     "placar ao vivo na sala de Otimização": "live scoreboard in the Optimization room",
     "Rotinas: saúde e treino": "Routines: health and training",
-    "sentinela confere serviços, repositórios e sites. curadoria e instrucao trazem novidades e propõem treinos para eu aprovar.": "sentinela checks services, repositories and sites. curadoria and instrucao bring in news and propose training for me to approve.",
-    "sentinela às": "sentinela at",
     "e": "and",
     "Escritório de agentes em pixel art, visto de cima: recepção, corredor e salas de cada frente com pessoas trabalhando": "Pixel-art agent office seen from above: reception, hallway and a room for each workstream, with people working",
     "Modo demonstração · pessoas e salas desenhadas por código, em Phaser": "Demo mode · people and rooms drawn in code, in Phaser",
     "O modelo é aberto:": "The model is open:",
-    "Monte a sua própria equipe de agentes do Claude Code, com fichas, permissões aprovadas por você e o escritório em pixel art. 8 papéis, 39 testes, licença MIT.": "Build your own team of Claude Code agents, with profiles, permissions approved by you and the pixel-art office. 8 roles, 39 tests, MIT license.",
     "Ver no GitHub": "View on GitHub",
     // Código aberto
     "Código aberto": "Open source",
-    "Código que já": "Code that already",
-    "roda em produção.": "runs in production.",
-    "Versões anonimizadas de projetos em uso, abertas no GitHub sob licença MIT. Sem dados, nomes ou endereços reais: só a arquitetura e o código.": "Anonymized versions of projects in use, open on GitHub under the MIT license. No real data, names or addresses: just the architecture and the code.",
     "CÓDIGO ABERTO · MIT": "OPEN SOURCE · MIT",
     "Aplicação web para movimentações de cargos e salários: um registro por caso, mesa de análise com memória de cálculo, filas por área e oito perfis de acesso com restrição por campo.": "Web application for job and compensation changes: one record per case, an analysis desk with a calculation trail, queues per area and eight access profiles with field-level restrictions.",
     "Linguagem": "Language",
@@ -954,7 +1173,6 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "Esteira em Google Sheets que leva cada caso do formulário às centrais SESMT, PCO e ADP: fila durável, chave por CPF, repasse com exceção registrada e diagnósticos só de leitura.": "Pipeline in Google Sheets that takes each case from the form to the SESMT, PCO and ADP service centers: durable queue, records keyed by CPF (Brazilian tax ID), handoff with logged exceptions and read-only diagnostics.",
     "Módulos": "Modules",
     "Funções": "Functions",
-    "Modelo neutro para orquestrar uma equipe de agentes do Claude Code: servidor MCP que submete cada permissão à aprovação, ganchos que observam as sessões do terminal, diário de eventos com métricas de desempenho, acesso remoto pareado e um escritório em pixel art.": "Neutral template for orchestrating a team of Claude Code agents: an MCP server that puts every permission through approval, hooks that watch terminal sessions, an event log with performance metrics, paired remote access and a pixel-art office.",
     // Experiência
     "Do atendimento": "From customer service",
     "à automação.": "to automation.",
@@ -964,8 +1182,6 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "Criei uma esteira em Apps Script que leva cada caso até SESMT, PCO e ADP sem perder nenhum. Está": "I built a pipeline in Apps Script that takes each case through to SESMT, PCO and ADP without losing any. It is",
     "Desenhei a plataforma de movimentações: um registro por caso, filas por área, oito perfis de acesso e": "I designed the job-change platform: one record per case, queues per area, eight access profiles and",
     "testes.": "tests.",
-    "Na migração para a Gupy, li a API e o JSON e montei painéis. Foram": "During the migration to Gupy, I read the API and JSON and built dashboards. That was",
-    "candidaturas processadas em 20 dias.": "applications processed in 20 days.",
     "No fluxo de validação acompanhado,": "In the monitored validation flow,",
     "de mais de 5 mil documentos passaram sem revisão manual, cerca de": "of more than 5,000 documents passed without manual review, about",
     "poupadas.": "saved.",
@@ -1012,7 +1228,326 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     "E-mail": "Email",
     "Voltar ao início": "Back to top",
     // Metadados
-    "guifonseca.dev, o portfólio de Guilherme Fonseca: automação de processos, agentes de IA, dados e integrações.": "guifonseca.dev, the portfolio of Guilherme Fonseca: process automation, AI agents, data and integrations."
+    "guifonseca.dev, o portfólio de Guilherme Fonseca: automação de processos, agentes de IA, dados e integrações.": "guifonseca.dev, the portfolio of Guilherme Fonseca: process automation, AI agents, data and integrations.",
+    // Telas de detalhe e conteúdo novo
+    "Você": "You",
+    "voz ou texto": "voice or text",
+    "Core local, em Python": "Local Core, in Python",
+    "Valida o pedido": "Validates the request",
+    "Troca dados pessoais por marcadores": "Swaps personal data for placeholders",
+    "Confere a permissão": "Checks permission",
+    "Registra o que saiu": "Logs what left",
+    "Saída de rede única": "Single network exit",
+    "só HTTPS, só destinos da lista": "HTTPS only, listed destinations only",
+    "IA, pesquisa e voz": "AI, search and voice",
+    "serviços externos, cada um com a sua chave": "external services, each with its own switch",
+    "Memória local": "Local memory",
+    "SQLite no meu computador, com cópias automáticas": "SQLite on my computer, with automatic backups",
+    "Núcleo em teste · v0.5": "Core in testing · v0.5",
+    "OHTO: um assistente pessoal que protege os seus dados": "OHTO: a personal assistant that protects your data",
+    "Um assistente com voz, memória e pesquisa em que nada sai do meu computador sem passar por uma única porta, vigiada.": "An assistant with voice, memory and search where nothing leaves my computer except through a single, guarded door.",
+    "saída de rede, só HTTPS e só para destinos da lista": "network exit, HTTPS only and only to listed destinations",
+    "dependências externas no servidor Core": "external dependencies in the Core server",
+    "chaves de liga e desliga: IA, pesquisa e voz": "on/off switches: AI, search and voice",
+    "O desafio do projeto: dar a um assistente voz, memória e pesquisa sem perder o controle sobre o que sai do computador.": "The project’s challenge: give an assistant voice, memory and search without losing control over what leaves the computer.",
+    "Escrevi o Core, um servidor local em Python e sem dependências, como o único caminho entre os meus dados e a IA.": "I wrote the Core, a local Python server with no dependencies, as the only path between my data and the AI.",
+    "Antes de qualquer envio, uma blindagem troca dados pessoais (e-mail, CPF, telefone, senhas, chaves) por marcadores e restaura na resposta.": "Before anything is sent, a shield swaps personal data (email, tax ID, phone, passwords, keys) for placeholders and restores it in the reply.",
+    "Cada saída (IA, pesquisa, voz) tem uma chave que eu ligo e desligo, um teto diário opcional e um registro do texto exato que saiu.": "Each exit (AI, search, voice) has a switch I turn on and off, an optional daily cap and a record of the exact text that left.",
+    "O agente propõe o que muda algo e só executa o que eu aprovar, com desfazer.": "The agent proposes anything that changes something and only runs what I approve, with undo.",
+    "O Core valida, protege, confere a permissão e só então fala com o exterior.": "The Core validates, protects, checks permission and only then talks to the outside.",
+    "Um núcleo que roda no meu computador, com voz, memória e pesquisa, e que mostra o que saiu. O controle tem um preço: nesta versão há uma conta por Core e a camada gratuita do provedor de IA tem cotas pequenas, então não uso dados da empresa.": "A core that runs on my computer, with voice, memory and search, and that shows what left. Control has a price: in this version there is one account per Core and the AI provider’s free tier has small quotas, so I don’t use company data.",
+    "Projeto, desenvolvimento e testes, em parceria com agentes de IA.": "Design, development and testing, in partnership with AI agents.",
+    "Núcleo em teste, versão 0.5. Ainda faltam contas por pessoa, o agente no computador e o app no celular.": "Core in testing, version 0.5. Per-person accounts, the desktop agent and the phone app are still to come.",
+    "Provedor de IA trocável (Gemini por padrão)": "Swappable AI provider (Gemini by default)",
+    "em linguagem natural": "in natural language",
+    "Critérios": "Criteria",
+    "acumulados entre as mensagens": "kept across messages",
+    "Ação em lote": "Batch action",
+    "sobre as candidaturas da esteira": "on the applications in the pipeline",
+    "Desfazer": "Undo",
+    "volta ao estado anterior": "returns to the previous state",
+    "Esteira de 11 etapas": "11-stage pipeline",
+    "Esteira de 11 etapas, numeradas de 1 a 11": "An 11-stage pipeline, numbered 1 to 11",
+    "Protótipo com dados fictícios · v0.16": "Prototype with fictional data · v0.16",
+    "OHTO Corp: recrutamento por conversa": "OHTO Corp: recruiting by conversation",
+    "O recrutador pede em linguagem natural e a plataforma age em lote sobre a esteira de candidaturas, com desfazer.": "The recruiter asks in natural language and the platform acts in bulk on the application pipeline, with undo.",
+    "candidaturas simuladas": "simulated applications",
+    "vagas simuladas": "simulated openings",
+    "etapas na esteira": "pipeline stages",
+    "testes automáticos": "automated tests",
+    "A pergunta do projeto: e se o recrutador pudesse pedir o que precisa em linguagem natural, em vez de refazer filtros e movimentos a cada tela?": "The project’s question: what if the recruiter could ask for what they need in natural language, instead of redoing filters and moves on every screen?",
+    "Montei uma esteira de 11 etapas sobre uma base simulada de 150 mil candidaturas e 1.300 vagas.": "I built an 11-stage pipeline on a simulated base of 150,000 applications and 1,300 openings.",
+    "O OHTO guarda os critérios entre as mensagens, então o recrutador refina o pedido como numa conversa.": "OHTO keeps the criteria across messages, so the recruiter refines the request like in a conversation.",
+    "Incluí ações em lote com desfazer e tarefas recorrentes.": "I added batch actions with undo and recurring tasks.",
+    "A plataforma monta indicadores com gráfico, parecer e relatório, e a execução é controlada por políticas.": "The platform builds indicators with charts, an assessment and a report, and execution is governed by policies.",
+    "Do pedido em texto ao lote executado, e desfeito se for preciso.": "From a request in plain text to the batch that runs, and is undone if needed.",
+    "Um protótipo navegável que mostra o fluxo inteiro, com mais de 270 testes automáticos. Como a base é simulada, não há resultado de recrutamento real para citar.": "A navigable prototype that shows the whole flow, with more than 270 automated tests. Because the data is simulated, there is no real recruiting result to cite.",
+    "Produto, arquitetura e desenvolvimento do protótipo.": "Product, architecture and development of the prototype.",
+    "Protótipo com dados fictícios, versão 0.16. Todas as candidaturas e vagas são simuladas.": "Prototype with fictional data, version 0.16. Every application and opening is simulated.",
+    "IA em linguagem natural": "Natural-language AI",
+    "Políticas de execução": "Execution policies",
+    "Integrações": "Integrations",
+    "Segurança": "Security",
+    "Entrega": "Delivery",
+    "Planejar": "Plan",
+    "a coordenação divide o trabalho": "coordination splits the work",
+    "Implementar": "Build",
+    "especialistas escrevem o código": "specialists write the code",
+    "Testar": "Test",
+    "os testes conferem a mudança": "tests check the change",
+    "Revisar": "Review",
+    "segurança e revisão": "security and review",
+    "só então publica": "only then does it ship",
+    "Os oito papéis": "The eight roles",
+    "Painel interno da equipe de desenvolvimento": "Internal dashboard for the development team",
+    "OHTO Dev: a central de desenvolvimento do ecossistema": "OHTO Dev: the ecosystem’s development hub",
+    "Uma equipe de oito agentes especialistas toca cada mudança, e nenhuma é publicada sem a aprovação de uma pessoa.": "A team of eight specialist agents handles every change, and none ships without a person’s approval.",
+    "agentes especialistas": "specialist agents",
+    "áreas de painel: visão geral, operação, fila, entregas, segurança, custos e negócio": "dashboard areas: overview, operations, queue, deliveries, security, costs and business",
+    "aprovação humana antes de publicar": "human approval before shipping",
+    "Quando vários agentes de IA mexem no código, o risco é uma mudança entrar sem que ninguém a confira.": "When several AI agents touch the code, the risk is a change going in without anyone checking it.",
+    "Defini oito papéis (coordenação, dados, interface, linguagem, integrações, segurança, testes e entrega), cada um com o seu escopo.": "I defined eight roles (coordination, data, interface, language, integrations, security, testing and delivery), each with its own scope.",
+    "Cada mudança é planejada, implementada, testada e revisada antes de chegar até mim.": "Every change is planned, built, tested and reviewed before it reaches me.",
+    "A central mostra o andamento: saúde, filas de necessidades, entregas com risco e revisão, segurança e custos.": "The hub shows progress: health, request queues, deliveries with risk and review, security and costs.",
+    "No fluxo de entrega, o pacote ganha uma impressão digital SHA-256, e a aprovação deixa de valer se o conteúdo mudar.": "In the delivery flow, the package gets a SHA-256 fingerprint, and the approval stops counting if the content changes.",
+    "Quem implementa não é quem aprova: a última palavra é humana.": "Whoever builds is not whoever approves: the last word is human.",
+    "Um processo em que quem implementa não é quem aprova. Os painéis de demonstração usam dados sintéticos, sem cliente ou serviço real conectado; login da equipe e publicação real ainda estão por construir.": "A process where whoever builds is not whoever approves. The demo dashboards use synthetic data, with no real customer or service connected; team login and real publishing are still to be built.",
+    "Desenho do processo e dos papéis, e desenvolvimento da central.": "Design of the process and the roles, and development of the hub.",
+    "Ferramenta interna, só para a equipe de desenvolvimento. Não é distribuída nem instalada por usuários.": "Internal tool, for the development team only. It is not distributed to or installed by users.",
+    "Gráficos SVG": "SVG charts",
+    "Testes em Node, sem dependências": "Node tests, no dependencies",
+    "Agentes de IA": "AI agents",
+    "Requisitante": "Requester",
+    "abre o caso": "opens the case",
+    "Análise": "Analysis",
+    "estudo e memória de cálculo": "study and calculation trail",
+    "se solicitada: aprova ou devolve": "if requested: approves or returns",
+    "atestado de saúde (ASO)": "health certificate (ASO)",
+    "alocação": "allocation",
+    "folha de pagamento": "payroll",
+    "Carta": "Letter",
+    "impressão ou PDF": "print or PDF",
+    "Devoluções voltam à análise, com justificativa no histórico.": "Returns go back to analysis, with a justification in the history.",
+    "Protótipo com dados fictícios": "Prototype with fictional data",
+    "Plataforma de movimentações de cargos e salários": "Job and compensation changes platform",
+    "Do pedido à carta, cada caso vive num registro único, com análise, histórico e a fila de cada área.": "From request to letter, each case lives in a single record, with analysis, history and each area’s queue.",
+    "de análise por caso, entre telas, antes da plataforma": "of analysis per case, across screens, before the platform",
+    "perfis de acesso, com restrição por campo": "access profiles, with field-level restrictions",
+    "dependências": "dependencies",
+    "Cada movimentação levava até 30 minutos de análise, pulando entre telas diferentes para reunir o que era preciso decidir.": "Each change took up to 30 minutes of analysis, jumping between different screens to gather what was needed to decide.",
+    "Desenhei a aplicação em torno de um registro por caso, com documentos, histórico e protocolo por tipo e ano.": "I designed the application around one record per case, with documents, history and a protocol per type and year.",
+    "Criei a mesa de análise com memória de cálculo: diferenças salariais e de benefícios, retroativo e simulação sem gravar.": "I built the analysis desk with a calculation trail: salary and benefit differences, back pay and simulation without saving.",
+    "Montei filas por área (a trabalhar, com pendência, prazo vencido, concluídas), com o prazo da área separado do prazo do caso.": "I set up queues per area (to work, with pending items, overdue, done), keeping the area’s deadline apart from the case’s.",
+    "Defini oito perfis de acesso com restrição por caso e por campo; PCO e SESMT, por exemplo, não recebem valores salariais.": "I defined eight access profiles with case-level and field-level restrictions; PCO and SESMT, for example, never see salary values.",
+    "Escrevi 123 testes com o executor nativo do Node.": "I wrote 123 tests with Node’s built-in runner.",
+    "Cada área confirma a própria etapa; o caso só avança quando ela confirma.": "Each area confirms its own step; the case only moves on once it does.",
+    "Um protótipo completo, navegável e testado, que leva o caso do requisitante até a carta. Os dados são de demonstração e ficam no navegador; login, banco central e integração com a folha estão fora desta versão.": "A complete, navigable, tested prototype that takes a case from the requester to the letter. The data is demo data and stays in the browser; login, a central database and payroll integration are outside this version.",
+    "Desenho do fluxo e das regras, e desenvolvimento do código.": "Design of the flow and the rules, and development of the code.",
+    "Protótipo com dados fictícios. Versão anonimizada, aberta no GitHub sob licença MIT.": "Prototype with fictional data. Anonymized version, open on GitHub under the MIT license.",
+    "Node 22, para os testes": "Node 22, for the tests",
+    "Armazenamento no navegador": "Browser storage",
+    "Formulário": "Form",
+    "o caso entra e recebe uma chave CPF-sequencial": "the case comes in and gets a CPF-plus-sequence key",
+    "REQUISIÇÕES": "REQUESTS",
+    "fila durável, com nova tentativa; nada é apagado enquanto espera": "durable queue with retries; nothing is deleted while it waits",
+    "Principal e Estudos": "Main and Studies",
+    "análise na planilha principal": "analysis in the main spreadsheet",
+    "concluído, libera a PCO": "once done, releases PCO",
+    "alocado, libera o ADP": "once allocated, releases ADP",
+    "Conclusão e histórico": "Completion and history",
+    "o resultado volta à planilha de origem": "the result returns to the source spreadsheet",
+    "Fora dessas condições, o repasse só acontece com exceção registrada e motivo.": "Outside those conditions, a handoff only happens with a logged exception and a reason.",
+    "Em uso diário": "In daily use",
+    "Esteira automática de movimentações de pessoal": "Automated pipeline for personnel changes",
+    "Várias equipes editando as mesmas planilhas, e nenhum caso se perde no caminho até SESMT, PCO e ADP.": "Several teams editing the same spreadsheets, and no case gets lost on its way to SESMT, PCO and ADP.",
+    "centrais de trabalho: SESMT, PCO e ADP": "work centers: SESMT, PCO and ADP",
+    "Várias equipes editavam as mesmas planilhas ao mesmo tempo, e um caso podia travar ou se perder entre uma área e outra.": "Several teams edited the same spreadsheets at the same time, and a case could get stuck or lost between one area and the next.",
+    "Montei uma fila durável: as respostas do formulário só saem da fila depois de processadas, com nova tentativa se falhar.": "I built a durable queue: form responses only leave it once processed, with a retry if something fails.",
+    "Cada caso recebe uma chave (CPF mais sequencial), usada em todas as planilhas para achar sempre a mesma linha.": "Each case gets a key (CPF plus a sequence number), used in every spreadsheet to always find the same row.",
+    "Escrevi as regras de repasse entre centrais, e qualquer exceção exige motivo registrado.": "I wrote the handoff rules between centers, and any exception requires a logged reason.",
+    "Criei filas de sincronização para edições feitas com a esteira ocupada e verificações só de leitura para diagnosticar a instalação.": "I created sync queues for edits made while the pipeline is busy, and read-only checks to diagnose the installation.",
+    "Regras de corte (dias 8 e 15, troca de empresa) definem a competência de cada caso.": "Cut-off rules (the 8th and 15th, company changes) set the processing period of each case.",
+    "Cada central confirma a própria etapa antes de liberar a seguinte.": "Each center confirms its own step before releasing the next.",
+    "A esteira está em uso diário no meu trabalho. Cada caso segue até a conclusão sem se perder, e as exceções ficam registradas com o motivo.": "The pipeline is in daily use at my job. Each case runs through to completion without getting lost, and exceptions are logged with the reason.",
+    "Autoria da esteira e da documentação.": "Author of the pipeline and its documentation.",
+    "Em uso diário. A versão aberta, sob licença MIT, não tem dados, nomes nem endereços reais.": "In daily use. The open version, under the MIT license, has no real data, names or addresses.",
+    "API da Gupy": "Gupy API",
+    "retornos em JSON": "JSON responses",
+    "Leitura e organização": "Reading and shaping",
+    "eu leio a estrutura e organizo os dados": "I read the structure and organize the data",
+    "painéis de recrutamento e admissão": "recruiting and onboarding dashboards",
+    "Fluxo de validação acompanhado: mais de 5.000 documentos": "Validation flow I monitored: more than 5,000 documents",
+    "Barra: 40% dos documentos validados sem revisão manual, o restante em outra faixa": "Bar: 40% of documents validated without manual review, the rest in another band",
+    "validados sem revisão manual": "validated without manual review",
+    "demais documentos": "other documents",
+    "Projeto da operação · apoio": "Operations project · support",
+    "Dados e painéis na migração para a Gupy": "Data and dashboards in the move to Gupy",
+    "Fui a ponte entre a operação e a TI na migração para a Gupy e transformei os retornos da plataforma em painéis de recrutamento e admissão.": "I was the bridge between operations and IT in the move to Gupy, and turned the platform’s responses into recruiting and onboarding dashboards.",
+    "candidaturas em 20 dias, em fluxos validados com IA": "applications in 20 days, in AI-validated flows",
+    "5.000+": "5,000+",
+    "documentos no fluxo de validação": "documents in the validation flow",
+    "de revisão poupadas": "of review time saved",
+    "São números da operação que acompanhei, não resultado só meu.": "These are numbers from the operation I supported, not my result alone.",
+    "Na migração para a Gupy, a operação e a TI precisavam se entender sobre fluxos e dados. Meu lugar foi o meio do caminho.": "In the move to Gupy, operations and IT had to understand each other about flows and data. My place was in the middle.",
+    "Apoiei a migração como ponte entre a operação e a TI.": "I supported the migration as the bridge between operations and IT.",
+    "Acompanhei a validação de fluxos com IA que processaram mais de 10 mil candidaturas em 20 dias.": "I supported the validation of AI workflows that processed more than 10,000 applications in 20 days.",
+    "Acompanhei um fluxo de validação de mais de 5.000 documentos.": "I monitored a validation flow of more than 5,000 documents.",
+    "Li os retornos da API e as estruturas JSON para montar painéis de recrutamento e admissão no Looker Studio.": "I read the API responses and JSON structures to build recruiting and onboarding dashboards in Looker Studio.",
+    "Dados da plataforma viram painéis; a barra mostra o que o fluxo de validação resolveu sem revisão manual.": "Platform data becomes dashboards; the bar shows what the validation flow handled without manual review.",
+    "Os dados de recrutamento e admissão, que chegavam como retornos de API e JSON, passaram a ser lidos em painéis no Looker Studio. No fluxo de validação acompanhado, 40% dos documentos passaram sem revisão manual, cerca de 50 horas de revisão poupadas.": "Recruiting and onboarding data, which arrived as API and JSON responses, became Looker Studio dashboards. In the validation flow I monitored, 40% of documents went through without manual review, saving about 50 hours of review.",
+    "Apoio à migração e construção dos painéis.": "Migration support and building the dashboards.",
+    "Trabalho na empresa, sem repositório público.": "Work done at the company, with no public repository.",
+    "Ilustração: três etapas de um processo medidas contra a linha do SLA; a terceira passa da linha": "Illustration: three process stages measured against the SLA line; the third goes past the line",
+    "Etapa A": "Stage A",
+    "Etapa B": "Stage B",
+    "Etapa C": "Stage C",
+    "passou do prazo": "past the deadline",
+    "A linha pontilhada é o SLA": "The dotted line is the SLA",
+    "Em uso e em manutenção": "In use and maintained",
+    "Painéis de prazos e SLAs": "Deadline and SLA dashboards",
+    "Prazos e SLAs que ficavam espalhados passam a aparecer num painel que mostra onde o processo atrasa.": "Deadlines and SLAs that used to be scattered show up in one dashboard that reveals where the process slips.",
+    "Prazos e SLAs ficavam espalhados, e era difícil enxergar em que etapa o processo atrasava.": "Deadlines and SLAs were scattered, and it was hard to see at which stage the process slipped.",
+    "Criei painéis interativos no Looker Studio para acompanhar KPIs e SLAs.": "I built interactive dashboards in Looker Studio to track KPIs and SLAs.",
+    "Organizei a leitura para que o atraso apareça na etapa em que acontece.": "I organized the view so that a delay shows up at the stage where it happens.",
+    "Mantenho os painéis: ajusto indicadores e fontes quando o processo muda.": "I maintain the dashboards: I adjust indicators and sources when the process changes.",
+    "Ilustração do conceito, sem dados reais: o painel destaca a etapa que passa do prazo.": "Concept illustration, with no real data: the dashboard highlights the stage that goes past its deadline.",
+    "Quem acompanha o processo passou a ter um painel interativo para ver onde ele atrasa.": "Whoever follows the process now has an interactive dashboard to see where it slips.",
+    "Criação e manutenção dos painéis.": "Creating and maintaining the dashboards.",
+    "Em uso e em manutenção, dentro da empresa.": "In use and maintained, inside the company.",
+    "Painéis interativos": "Interactive dashboards",
+    "Quem usa": "People who use it",
+    "equipes e lideranças operacionais": "operational teams and leads",
+    "Eu": "Me",
+    "suporte técnico e operacional": "technical and operational support",
+    "Área técnica": "Technical team",
+    "quem cuida do sistema": "who looks after the system",
+    "Orientação a lideranças": "Guidance for leads",
+    "Apoio à adoção": "Adoption support",
+    "Suporte e adoção no go-live do CloseCare": "Support and adoption at the CloseCare go-live",
+    "Fui a ponte entre quem usa o sistema e a área técnica durante o go-live.": "I was the bridge between the people using the system and the technical team during the go-live.",
+    "Um sistema novo só vale se as pessoas passam a usá-lo, e isso depende de alguém que fale com os dois lados.": "A new system only pays off if people start using it, and that depends on someone who talks to both sides.",
+    "Dei suporte técnico e operacional durante o go-live.": "I gave technical and operational support during the go-live.",
+    "Orientei lideranças operacionais.": "I guided operational leads.",
+    "Apoiei a adoção do sistema no dia a dia.": "I supported day-to-day adoption of the system.",
+    "Levei dúvidas e problemas de quem usa para a área técnica.": "I took questions and problems from the people using it to the technical team.",
+    "Eu fico no meio: o que acontece na operação chega à área técnica, e a resposta volta.": "I sit in the middle: what happens in operations reaches the technical team, and the answer comes back.",
+    "O go-live teve alguém dedicado a conectar usuários e área técnica.": "The go-live had someone dedicated to connecting users and the technical team.",
+    "Suporte técnico e operacional.": "Technical and operational support.",
+    "Trabalho realizado no Grupo GR.": "Work done at Grupo GR.",
+    "Adoção": "Adoption",
+    "o Claude entende, divide e decide": "Claude understands, splits and decides",
+    "agentes do Claude, cada um na sua ficha": "Claude agents, each within its own profile",
+    "Codex, da OpenAI": "Codex, by OpenAI",
+    "tarefa fechada, numa cópia separada do repositório": "well-defined task, in a separate copy of the repository",
+    "Conferência": "Check",
+    "testes, segurança e revisão do Claude": "tests, security and Claude’s review",
+    "só com o meu “sim”": "only with my “yes”",
+    "Memória compartilhada": "Shared memory",
+    "cada agente recebe só o contexto de que precisa": "each agent gets only the context it needs",
+    "Em uso no meu dia a dia": "In use in my day to day",
+    "Escritório de agentes de IA": "AI agent office",
+    "Uma equipe de 20 agentes que divide o trabalho entre dois modelos de IA, lembra do que importa e só publica com o meu sim.": "A team of 20 agents that splits the work between two AI models, remembers what matters and only ships with my yes.",
+    "agentes com ficha e verificação": "agents with profiles and verification",
+    "ambientes no escritório em pixel art": "spaces in the pixel-art office",
+    "menos contexto por consulta à memória": "less context per memory query",
+    "execuções do Codex concluídas em 06/12/2026": "Codex runs completed on Dec 6, 2026",
+    "Usar IA no desenvolvimento do dia a dia gasta muitos tokens, perde o contexto entre sessões e exige olhar de perto a cada passo.": "Using AI in day-to-day development burns a lot of tokens, loses context between sessions and needs close watching at every step.",
+    "Montei 20 agentes do Claude Code com ficha, permissões e verificação, organizados em 9 frentes.": "I set up 20 Claude Code agents with profiles, permissions and verification, organized into 9 workstreams.",
+    "Criei uma memória compartilhada (notas em Markdown, servidor MCP, busca FTS5 e SQLite) que entrega a cada agente só o contexto de que precisa.": "I built a shared memory (Markdown notes, an MCP server, FTS5 search and SQLite) that gives each agent only the context it needs.",
+    "Passei as tarefas fechadas para o Codex, que trabalha numa cópia separada do repositório; o Claude revisa antes de eu aceitar.": "I hand well-defined tasks to Codex, which works in a separate copy of the repository; Claude reviews before I accept.",
+    "Fiz um escritório em pixel art que mostra quem está trabalhando e um painel com limites de uso, relatório diário e propostas de melhoria que eu aprovo pelo celular.": "I made a pixel-art office that shows who is working, and a dashboard with usage limits, a daily report and improvement proposals I approve from my phone.",
+    "O Claude coordena e confere; o Codex executa o que é tarefa fechada. Nada é publicado sem aprovação humana.": "Claude coordinates and checks; Codex carries out well-defined tasks. Nothing ships without human approval.",
+    "Em média, cerca de 490 tokens por consulta à memória contra cerca de 14 mil, ou seja, ~96% menos contexto por consulta (não do consumo total). A busca acertou 11 de 12 perguntas reais, em 0 a 3 ms. Em 06/12/2026, o Codex fez 23 execuções, as 23 concluídas, cerca de um terço dos tokens do dia.": "On average, about 490 tokens per memory query versus about 14,000, that is ~96% less context per query (not of total usage). Search got 11 of 12 real questions right, in 0 to 3 ms. On Dec 6, 2026, Codex made 23 runs, all 23 completed, about a third of the day’s tokens.",
+    "Arquitetura, desenvolvimento e operação do escritório, com os próprios agentes.": "Architecture, development and operation of the office, together with the agents themselves.",
+    "Em uso no meu dia a dia, com código privado. A versão aberta e neutra é o agent-lab.": "In use in my day to day, with private code. The open, neutral version is agent-lab.",
+    "Entrevista": "Interview",
+    "a sua IA pergunta como você quer trabalhar": "your AI asks how you want to work",
+    "um arquivo com as suas escolhas": "a file with your choices",
+    "Plano": "Plan",
+    "o instalador valida, mostra o plano e espera o seu “sim”": "the installer validates, shows the plan and waits for your “yes”",
+    "Ambiente pronto": "Ready environment",
+    "equipe, telas, limites de autonomia e ferramentas": "team, screens, autonomy limits and tools",
+    "Quatro níveis de autonomia": "Four autonomy levels",
+    "Só observa": "Observe only",
+    "lê o projeto": "reads the project",
+    "Pergunta antes de escrever": "Asks before writing",
+    "o padrão": "the default",
+    "Escreve na ficha": "Writes within its profile",
+    "pergunta o resto": "asks about the rest",
+    "Escreve na ficha e recusa o resto": "Writes within its profile, refuses the rest",
+    "sem perguntar": "without asking",
+    "Modelo aberto · MIT · instalador 0.2.0": "Open template · MIT · installer 0.2.0",
+    "agent-lab: monte a sua própria equipe de agentes": "agent-lab: build your own team of agents",
+    "Você conta à sua IA como quer trabalhar, e o instalador monta equipe, telas, limites de autonomia e ferramentas.": "You tell your AI how you want to work, and the installer sets up the team, screens, autonomy limits and tools.",
+    "testes, com um Claude falso, sem internet": "tests, with a fake Claude, no internet",
+    "papéis com ficha de 10 itens": "roles with a 10-item profile",
+    "níveis de autonomia": "autonomy levels",
+    "licença": "license",
+    "Equipes de agentes pedem muitos ajustes: papéis, permissões, telas. Eu queria um ponto de partida neutro, em que a personalização fique fora do motor.": "Agent teams take a lot of tuning: roles, permissions, screens. I wanted a neutral starting point where customization stays outside the engine.",
+    "Escrevi o instalador (0.2.0): a IA entrevista você, grava as escolhas num arquivo de especificação (spec) e o instalador monta o resto.": "I wrote the installer (0.2.0): the AI interviews you, writes your choices into a specification file (the spec) and the installer sets up the rest.",
+    "O serviço, em Node e sem dependências, roda o Claude Code em modo não interativo, um processo por estação, com fila e limite do plano.": "The service, in Node with no dependencies, runs Claude Code non-interactively, one process per station, with a queue and plan limits.",
+    "Um servidor MCP de permissões transforma cada uso de ferramenta não aprovado num pedido de autorização no painel.": "An MCP permissions server turns each unapproved tool use into an authorization request on the dashboard.",
+    "O nível de autonomia é aplicado pelo serviço a cada uso de ferramenta, e não por um texto no prompt.": "The autonomy level is enforced by the service on every tool use, not by text in the prompt.",
+    "Cada agente só trabalha depois de passar numa tarefa de verificação só de leitura.": "Each agent only works after passing a read-only verification task.",
+    "A personalização fica no spec, fora do motor, então atualizar o motor não a apaga.": "Customization lives in the spec, outside the engine, so updating the engine does not erase it.",
+    "Os 81 testes rodam em qualquer máquina. O instalador foi testado no Ubuntu (WSL); Windows, macOS e a instalação automática de alguns componentes ainda não passaram por teste real.": "The 81 tests run on any machine. The installer was tested on Ubuntu (WSL); Windows, macOS and automatic installation of some components have not been through a real test yet.",
+    "Autoria do projeto inteiro.": "Author of the whole project.",
+    "Modelo aberto, em teste, sob licença MIT.": "Open template, in testing, under the MIT license.",
+    "Eventos em tempo real (SSE)": "Real-time events (SSE)",
+    "Ver detalhes": "See details",
+    "Ver o escritório em detalhe": "See the office in detail",
+    "ambientes: 9 frentes com mesas, recepção, terraço e filial do Codex": "spaces: 9 workstreams with desks, a reception, a terrace and a Codex branch office",
+    "menos contexto por consulta à memória, não do consumo total: em média ~490 tokens contra ~14 mil": "less context per memory query, not of total usage: on average ~490 tokens versus ~14,000",
+    "testes automáticos do escritório": "automated tests for the office",
+    "Mescla de modelos": "Model mix",
+    "Dois modelos, uma equipe: o Claude coordena, o Codex executa": "Two models, one team: Claude coordinates, Codex executes",
+    "Coordena, decide e confere": "Coordinates, decides and checks",
+    "Entende o pedido, divide o trabalho, escolhe o que vai para o Codex e revisa tudo antes de eu aceitar.": "Understands the request, splits the work, picks what goes to Codex and reviews everything before I accept it.",
+    "tarefa fechada": "well-defined task",
+    "revisão do Claude": "Claude’s review",
+    "Executa tarefas fechadas": "Carries out well-defined tasks",
+    "Recebe só o que tem arquivos e critério de pronto definidos, sem segredo nem dado pessoal, e trabalha numa cópia separada do repositório (git worktree).": "Only gets work with files and a definition of done, with no secrets or personal data, and works in a separate copy of the repository (a git worktree).",
+    "8 perfis de trabalho escolhem entre 4 modelos, conforme o tipo de tarefa": "8 work profiles pick among 4 models, depending on the type of task",
+    "execução": "execution",
+    "simples": "simple",
+    "complexo": "complex",
+    "revisão": "review",
+    "crítico": "critical",
+    "mecânico": "mechanical",
+    "execuções do Codex em 06/12/2026": "Codex runs on Dec 6, 2026",
+    "concluídas": "completed",
+    "dos tokens do dia": "of the day’s tokens",
+    "O painel acompanha os limites de uso do Claude e do Codex, gera o relatório diário e mostra propostas de melhoria que eu aprovo pelo celular, com notificação.": "The dashboard tracks usage limits for Claude and Codex, produces the daily report and shows improvement proposals that I approve from my phone, with a notification.",
+    "Busca por texto filtrada por projeto. O único erro da avaliação foi um sinônimo (“nodejs” no lugar de “Node”), o ponto em que uma busca semântica ajudaria. Por ora, não a implementei.": "Text search filtered by project. The only miss in the evaluation was a synonym (“nodejs” instead of “Node”), which is where semantic search would help. I haven’t built it yet.",
+    "Painel lê os registros do Claude Code e do Codex. Um agente faz o relatório diário e outro testa novas formas de economizar.": "A dashboard reads the Claude Code and Codex logs. One agent produces the daily report and another tests new ways to save.",
+    "Um agente confere serviços, repositórios e sites. Outros dois trazem novidades e propõem treinos para eu aprovar.": "One agent checks services, repositories and sites. Two others bring in news and propose training for me to approve.",
+    "conferência às": "check at",
+    "Monte a sua própria equipe de agentes do Claude Code, com fichas, permissões aprovadas por você e o escritório em pixel art, a partir de um arquivo de especificação (instalador 0.2.0). 8 papéis, 81 testes, licença MIT.": "Build your own team of Claude Code agents, with profiles, permissions approved by you and the pixel-art office, from a specification file (installer 0.2.0). 8 roles, 81 tests, MIT license.",
+    "Código que você": "Code you",
+    "pode ler.": "can read.",
+    "Versões anonimizadas, abertas no GitHub sob licença MIT. A esteira está em uso diário, a plataforma é um protótipo com dados fictícios e o agent-lab é um modelo aberto. Sem dados, nomes ou endereços reais: só a arquitetura e o código.": "Anonymized versions, open on GitHub under the MIT license. The pipeline is in daily use, the platform is a prototype with fictional data and agent-lab is an open template. No real data, names or addresses: just the architecture and the code.",
+    "Modelo neutro para orquestrar uma equipe de agentes do Claude Code: servidor MCP que submete cada permissão à aprovação, ganchos que observam as sessões do terminal, diário de eventos com métricas de desempenho, acesso remoto pareado, um escritório em pixel art e um instalador que monta tudo a partir de um arquivo de especificação (0.2.0).": "Neutral template for orchestrating a team of Claude Code agents: an MCP server that puts every permission through approval, hooks that watch terminal sessions, an event log with performance metrics, paired remote access, a pixel-art office and an installer that sets everything up from a specification file (0.2.0).",
+    "Na migração para a Gupy, apoiei a ponte entre operação e TI e li a API e o JSON para montar painéis. Os fluxos com IA que acompanhei na validação processaram": "During the migration to Gupy, I supported the bridge between operations and IT and read the API and JSON to build dashboards. The AI workflows I helped validate processed",
+    "candidaturas em 20 dias.": "applications in 20 days.",
+    "O problema": "The problem",
+    "O que eu fiz": "What I did",
+    "Como funciona": "How it works",
+    "Resultado": "Result",
+    "Meu papel": "My role",
+    "Situação": "Status",
+    "Tecnologias": "Technologies",
+    "Código privado": "Private code",
+    "Abrir no GitHub": "Open on GitHub",
+    "Projeto anterior": "Previous project",
+    "Próximo projeto": "Next project",
+    "Anterior": "Previous",
+    "Próximo": "Next",
+    "Fechar": "Close",
+    "de": "of",
+    "Na migração para a Gupy, apoiei a ponte entre operação e TI e li os retornos da API e o JSON para montar painéis de recrutamento e admissão no Looker Studio.": "During the migration to Gupy, I supported the bridge between operations and IT and read the API responses and JSON to build recruiting and onboarding dashboards in Looker Studio.",
+    "candidaturas em 20 dias (operação acompanhada)": "applications in 20 days (operation I supported)",
+    "ambientes": "spaces",
+    "0 a 3 ms": "0 to 3 ms"
   };
   const mailStatus = document.getElementById('copy-status');
   const mailLabel = document.getElementById('copy-label');
@@ -1021,11 +1556,11 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   const langTxt = document.getElementById('lang-txt');
   const descMeta = document.querySelector('meta[name="description"]');
   const pageTitle = document.title, pageDesc = descMeta ? descMeta.content : '';
-  let lang = 'pt', copyState = '';
+  let lang = 'pt', copyState = '', paintCount = () => {};
   const L = s => (lang === 'en' && EN[s]) || s;
   const tr = s => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s); const t = EN[m[2]]; return t ? m[1] + t + m[3] : s; };
   // Guarda os originais em português para voltar sem recarregar.
-  const skip = '.site,script,style,#copy-label,#copy-status,#lang-btn,#theme-btn';
+  const skip = '.site,script,style,#copy-label,#copy-status,#lang-btn,#theme-btn,.det-count';
   const texts = [], attrs = [];
   for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) {
     const n = w.currentNode;
@@ -1049,7 +1584,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     if (descMeta) descMeta.content = en ? tr(pageDesc) : pageDesc;
     langTxt.textContent = en ? 'PT' : 'EN';
     langBtn.setAttribute('aria-label', en ? L('Mudar o idioma para inglês') : 'Mudar o idioma para inglês');
-    paint(); paintCopy();
+    paint(); paintCopy(); paintCount();
   };
   langBtn.addEventListener('click', () => {
     lang = lang === 'en' ? 'pt' : 'en';
@@ -1142,6 +1677,91 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   }));
   // Contrato com holo.js: se ele carregar e o THREE existir, o palco vira "is-live".
   window.__holoReady = () => { if (window.THREE) stage.classList.add('is-live'); };
+
+  // Telas de detalhe: um <dialog> com um painel por projeto. O endereço é um hash simples (#projeto-<id>),
+  // sem query string nem window.open, para funcionar também dentro de um iframe com sandbox.
+  const det = document.getElementById('det');
+  if (det && typeof det.showModal === 'function') {
+    const panels = [...det.querySelectorAll('.dp')], ids = panels.map(p => p.dataset.d);
+    const scroller = document.getElementById('det-scroll'), countEl = document.getElementById('det-count');
+    const HASH = /^#projeto-([a-z0-9-]+)$/;
+    let cur = -1, opener = null, openedId = '', pushed = false, byHistory = false, down = false;
+    paintCount = () => { countEl.textContent = cur < 0 ? '' : (cur + 1) + ' ' + L('de') + ' ' + ids.length; };
+    const show = i => {
+      cur = i;
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      det.setAttribute('aria-labelledby', 'dt-' + ids[i]);
+      scroller.scrollTop = 0;
+      paintCount();
+      const t = panels[i].querySelector('.dp-title');
+      if (t) t.focus({ preventScroll: true });
+    };
+    const setHash = (id, replace) => {
+      const h = '#projeto-' + id;
+      if (location.hash === h) return;
+      try {
+        if (replace) history.replaceState(null, '', h); else { history.pushState(null, '', h); pushed = true; }
+      } catch (e) {
+        try { if (replace) location.replace(h); else { location.hash = h; pushed = true; } } catch (e2) {}
+      }
+    };
+    const clearHash = () => {
+      try { history.replaceState(null, '', location.href.split('#')[0]); }
+      catch (e) { try { location.hash = ''; } catch (e2) {} }
+    };
+    const open = (id, el, viaHash) => {
+      const i = ids.indexOf(id);
+      if (i < 0) return;
+      if (!det.open) {
+        opener = el || null; openedId = id; pushed = false;
+        root.style.setProperty('--sbw', Math.max(0, innerWidth - root.clientWidth) + 'px');
+        root.classList.add('det-open');
+        det.showModal();
+        if (!viaHash) setHash(id, false);
+      } else if (!viaHash) setHash(id, true);
+      show(i);
+    };
+    det.addEventListener('close', () => {
+      root.classList.remove('det-open'); root.style.removeProperty('--sbw');
+      if (byHistory) byHistory = false;
+      else if (HASH.test(location.hash)) {
+        if (pushed) { try { history.back(); } catch (e) { clearHash(); } } else clearHash();
+      }
+      pushed = false;
+      if (opener && opener.isConnected) {
+        const same = ids[cur] === openedId;
+        const back = same ? opener : (document.querySelector('button[data-det="' + ids[cur] + '"],a[data-det="' + ids[cur] + '"]') || opener);
+        back.focus(same ? { preventScroll: true } : undefined);
+      }
+      cur = -1; opener = null;
+    });
+    const sync = () => {
+      const m = HASH.exec(location.hash);
+      if (m && ids.includes(m[1])) { if (!det.open || ids[cur] !== m[1]) open(m[1], null, true); }
+      else if (det.open) { byHistory = true; det.close(); }
+    };
+    addEventListener('hashchange', sync);
+    addEventListener('popstate', sync);
+    const go = d => { const i = (cur + d + ids.length) % ids.length; setHash(ids[i], true); show(i); };
+    document.getElementById('det-prev').addEventListener('click', () => go(-1));
+    document.getElementById('det-next').addEventListener('click', () => go(1));
+    document.getElementById('det-close').addEventListener('click', () => det.close());
+    // Clique fora: só vale se o botão do mouse foi apertado e solto no fundo.
+    det.addEventListener('mousedown', ev => { down = ev.target === det; });
+    det.addEventListener('click', ev => { if (ev.target === det && down) det.close(); down = false; });
+    document.addEventListener('click', ev => {
+      const t = ev.target.closest && ev.target.closest('[data-det]');
+      if (!t || det.contains(t)) return;
+      const a = ev.target.closest('a[href]');
+      if (a && a !== t) return;
+      if (a === t && (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)) return;
+      if (t.tagName === 'ARTICLE' && (ev.target.closest('a,button') || String(getSelection()).length)) return;
+      ev.preventDefault();
+      open(t.dataset.det, t.tagName === 'ARTICLE' ? (t.querySelector('button[data-det]') || t) : t, false);
+    });
+    sync();
+  }
+
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
