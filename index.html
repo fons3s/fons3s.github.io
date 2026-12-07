@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>fonseca.dev | Guilherme Fonseca</title>
+<title>guifonseca.dev | Guilherme Fonseca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="fonseca.dev, o portfólio de Guilherme Fonseca: automação de processos, agentes de IA, dados e integrações.">
+<meta name="description" content="guifonseca.dev, o portfólio de Guilherme Fonseca: automação de processos, agentes de IA, dados e integrações.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="fonseca.dev">
-<meta property="og:title" content="fonseca.dev | Guilherme Fonseca">
-<meta property="og:description" content="fonseca.dev, o portfólio de Guilherme Fonseca: automação de processos, agentes de IA, dados e integrações.">
+<meta property="og:site_name" content="guifonseca.dev">
+<meta property="og:title" content="guifonseca.dev | Guilherme Fonseca">
+<meta property="og:description" content="guifonseca.dev, o portfólio de Guilherme Fonseca: automação de processos, agentes de IA, dados e integrações.">
 <meta property="og:url" content="https://fons3s.github.io/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,6 +127,7 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:
 .nav a,.theme{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);padding:8px 10px;border-radius:9px;transition:color var(--t) var(--ease),background var(--t) var(--ease)}
 .nav a:hover,.theme:hover{color:var(--ink);background:var(--line)}
 .theme{border:1px solid var(--line-2);background:transparent;cursor:pointer;margin-left:6px;padding:8px}
+.theme.lang{margin-left:4px;padding:8px 9px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.04em;line-height:18px}
 
 /* Botões */
 .btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:11px;font-size:15px;font-weight:500;border:1px solid var(--line-3);color:var(--ink);background:transparent;cursor:pointer;transition:border-color var(--t) var(--ease),color var(--t) var(--ease),background var(--t) var(--ease),transform var(--t) var(--ease)}
@@ -143,7 +144,7 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:
 .me img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:18px;background:var(--surface-2)}
 .me .status{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--ink);padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow)}
 .status .dot{width:7px;height:7px;border-radius:50%;background:#2f9e6b;box-shadow:0 0 0 3px rgba(47,158,107,.18)}
-.site{color:var(--ink);font-size:clamp(52px,9.6vw,104px);line-height:1;font-weight:700;letter-spacing:-.055em;white-space:nowrap;min-height:1em}
+.site{color:var(--ink);font-size:clamp(28px,calc((100vw - 32px) / 7.2),76px);line-height:1;font-weight:700;letter-spacing:-.055em;white-space:nowrap;min-height:1em}
 .site em,.brand-text em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--accent)}
 .site em{font-size:1.06em;margin-left:.07em}
 .brand-text em{font-size:1.2em;margin-left:.06em}
@@ -191,7 +192,7 @@ h2{color:var(--ink);font-size:clamp(26px,3.4vw,34px);line-height:1.15;font-weigh
 #holo-stage.is-live:not([data-holo="failed"]) .holo-fallback{opacity:0}
 .poses{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;display:none;gap:4px;padding:4px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)}
 #holo-stage.is-live:not([data-holo="failed"]) .poses{display:flex}
-.poses button{font-family:var(--mono);font-size:12px;color:var(--muted);background:transparent;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;transition:color var(--t) var(--ease),background var(--t) var(--ease)}
+.poses button{white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--muted);background:transparent;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;transition:color var(--t) var(--ease),background var(--t) var(--ease)}
 .poses button:hover{color:var(--ink)}
 .poses button[aria-pressed="true"]{color:var(--ink);background:var(--violet-soft)}
 
@@ -356,18 +357,33 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   *{transition-duration:.01ms !important}
 }
 
-@media (max-width:620px){
+@media (max-width:759px){
   .nav a{padding:9px}
   .nav a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:620px){
   .talk{font-size:17px}
 }
-@media (max-width:385px){
+@media (max-width:480px){
   .brand .avatar{display:none}
+}
+@media (max-width:430px){
+  .header-in{gap:4px;padding:0 3px}
+  .nav{gap:0}
+  .brand{font-size:13px;padding:4px 2px}
+  .nav a{padding:9px 6px}
+  .theme{margin-left:3px;padding:8px 6px}
+  .theme.lang{margin-left:3px;padding:8px 6px}
+}
+@media (max-width:345px){
+  .brand{font-size:12px}
+  .theme.lang{padding:8px 5px}
 }
 @media (max-width:430px){
   .c-links{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:760px){
+  .site{font-size:calc((100vw - 380px) / 7.2)}
   .intro{grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:center;justify-items:start;text-align:left;padding-top:80px}
   .me{width:300px}
   .talk{margin-inline:0}
@@ -397,6 +413,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   .edu{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 }
 @media (min-width:960px){
+  .site{font-size:clamp(60px,calc((100vw - 408px) / 7.2),88px)}
   .intro{grid-template-columns:320px minmax(0,1fr);gap:56px}
   .me{width:320px}
   .hl-ohto{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -453,9 +470,9 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
 
   <header class="header glass wide">
     <div class="header-in">
-      <a class="brand" href="#top" aria-label="fonseca.dev, início">
+      <a class="brand" href="#top" aria-label="guifonseca.dev, início">
         <img class="avatar" src="data:image/webp;base64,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" alt="" width="34" height="34">
-        <span class="brand-text">fonseca<em>.dev</em></span>
+        <span class="brand-text">guifonseca<em>.dev</em></span>
       </a>
       <nav class="nav" aria-label="Navegação principal">
         <a href="#projetos"><svg class="i"><use href="#i-layers"/></svg><span>Projetos</span></a>
@@ -463,6 +480,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
         <a href="#codigo"><svg class="i"><use href="#i-code"/></svg><span>Código</span></a>
         <a href="#contato"><svg class="i"><use href="#i-mail"/></svg><span>Contato</span></a>
         <button type="button" class="theme" id="theme-btn" aria-label="Mudar para o tema escuro"><svg class="i"><use id="theme-ico" href="#i-moon"/></svg></button>
+        <button type="button" class="theme lang" id="lang-btn" aria-label="Mudar o idioma para inglês"><span id="lang-txt">EN</span></button>
       </nav>
     </div>
   </header>
@@ -474,7 +492,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
         <span class="status"><span class="dot" aria-hidden="true"></span>Aberto a vagas</span>
       </figure>
       <div>
-        <h1 class="site" id="hello"><span class="sr-only">fonseca.dev</span><span aria-hidden="true"><span class="type">fonseca</span><em class="type">.dev</em><span class="caret"></span></span></h1>
+        <h1 class="site" id="hello"><span class="sr-only">guifonseca.dev</span><span aria-hidden="true"><span class="type">guifonseca</span><em class="type">.dev</em><span class="caret"></span></span></h1>
         <p class="hello">Oi! Eu sou o <span class="name">Guilherme Fonseca</span> :)</p>
         <p class="where">São Paulo, BR · português nativo, inglês B2</p>
         <div class="talk">
@@ -771,7 +789,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   </main>
 
   <footer class="footer col">
-    <span>fonseca.dev · © 2026 Guilherme Fonseca</span>
+    <span>guifonseca.dev · © 2026 Guilherme Fonseca</span>
     <a href="#top"><svg class="i i-sm"><use href="#i-up"/></svg>Voltar ao início</a>
   </footer>
 </div>
@@ -790,7 +808,7 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   const paint = () => {
     const dark = current() === 'dark';
     ico.setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    btn.setAttribute('aria-label', dark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro');
+    btn.setAttribute('aria-label', L(dark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'));
   };
   btn.addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';
@@ -799,7 +817,252 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
     paint();
   });
   darkMq.addEventListener && darkMq.addEventListener('change', paint);
-  paint();
+
+  // Idioma. O HTML fica em português (funciona sem JS); este dicionário pt -> en é aplicado em nós de texto
+  // e nos atributos aria-label e alt. Chave = texto em português sem espaços nas pontas.
+  // Todo texto novo da página precisa de uma entrada aqui. O nome (.site) e os nomes próprios não são traduzidos.
+  const EN = {
+    // Menu e textos dinâmicos
+    "Ir para o conteúdo": "Skip to content",
+    "guifonseca.dev, início": "guifonseca.dev, home",
+    "Navegação principal": "Main navigation",
+    "Mudar para o tema claro": "Switch to light theme",
+    "Mudar para o tema escuro": "Switch to dark theme",
+    "Mudar o idioma para inglês": "Switch language to Portuguese",
+    "Copiar": "Copy",
+    "Copiado": "Copied",
+    "E-mail copiado.": "Email copied.",
+    "Texto selecionado. Use Ctrl+C.": "Text selected. Press Ctrl+C.",
+    "Projetos": "Projects",
+    "Experiência": "Experience",
+    "Código": "Code",
+    "Contato": "Contact",
+    // Abertura
+    "Retrato de Guilherme Fonseca, sorrindo, com prédios de São Paulo ao fundo": "Portrait of Guilherme Fonseca, smiling, with São Paulo buildings in the background",
+    "Aberto a vagas": "Open to work",
+    "Oi! Eu sou o": "Hi! I'm",
+    "São Paulo, BR · português nativo, inglês B2": "São Paulo, BR · native Portuguese, English B2",
+    "Automatizo processos, monto equipes de agentes de IA e organizo dados e integrações para tirar o retrabalho da operação.": "I automate processes, build teams of AI agents, and organize data and integrations to cut rework out of operations.",
+    "Busco vagas em": "I'm looking for roles in",
+    "IA, automação e desenvolvimento": "AI, automation and development",
+    ", em empresas que querem usar IA para a operação render mais com menos esforço manual.": ", at companies that want to use AI to get more out of their operations with less manual effort.",
+    // Projetos
+    "Do problema": "From problem",
+    "ao processo.": "to process.",
+    "Holograma do OHTO": "OHTO hologram",
+    "Logo do OHTO": "OHTO logo",
+    "OHTO · estudo 3D": "OHTO · 3D study",
+    "Forma do holograma": "Hologram shape",
+    "Polvo": "Octopus",
+    "Logo OHTO": "OHTO logo",
+    "Destaque · IA": "Featured · AI",
+    "Uma arquitetura de IA que conecta memória, dispositivos e fluxos de trabalho em três aplicações.": "An AI architecture that connects memory, devices and workflows across three applications.",
+    "núcleo em teste": "core in testing",
+    "Assistente pessoal com voz, memória e pesquisa. Roda no meu computador, em Python, com uma única saída de rede e limite diário de uso.": "Personal assistant with voice, memory and search. Runs on my computer, in Python, with a single outbound network path and a daily usage limit.",
+    "protótipo com dados fictícios": "prototype with fictional data",
+    "Recrutamento em linguagem natural sobre uma esteira de 11 etapas, com ações em lote e desfazer.": "Recruiting in natural language on top of an 11-stage pipeline, with batch actions and undo.",
+    "150 mil": "150,000",
+    "candidaturas simuladas ·": "simulated applications ·",
+    "1.300": "1,300",
+    "vagas ·": "openings ·",
+    "testes": "tests",
+    "em uso interno": "in internal use",
+    "Oito agentes especialistas planejam, programam, testam e revisam cada mudança. Publicar depende de aprovação humana.": "Eight specialist agents plan, code, test and review every change. Publishing requires human approval.",
+    "Por baixo: RAG local sobre a memória, servidor MCP de permissões e monitoramento de desempenho.": "Under the hood: local RAG over the memory, an MCP permissions server and performance monitoring.",
+    "No trabalho": "At work",
+    "Cada caso levava até 30 minutos de análise entre telas. Criei uma aplicação web com um registro por caso, filas por área e oito perfis de acesso.": "Each case took up to 30 minutes of analysis across screens. I built a web application with one record per case, queues per area and eight access profiles.",
+    "Várias equipes editam as mesmas planilhas. Montei uma fila durável que leva cada caso até SESMT, PCO e ADP sem perder nenhum.": "Several teams edit the same spreadsheets. I built a durable queue that takes each case through to SESMT, PCO and ADP without losing any.",
+    "módulos": "modules",
+    "funções": "functions",
+    "em uso diário": "in daily use",
+    "gupy-dados": "gupy-data",
+    "Na migração para a Gupy, li os retornos da API e o JSON e montei painéis de recrutamento no Looker Studio.": "During the migration to Gupy, I read the API responses and JSON and built recruiting dashboards in Looker Studio.",
+    "10 mil+": "10,000+",
+    "candidaturas em 20 dias": "applications in 20 days",
+    "de 5.000+ documentos sem revisão manual": "of 5,000+ documents without manual review",
+    "indicadores": "dashboards",
+    "Prazos e SLAs ficavam espalhados. Construí e mantenho painéis que mostram onde o processo atrasa.": "Deadlines and SLAs were scattered. I built and maintain dashboards that show where the process slips.",
+    "suporte-e-adocao": "support-and-adoption",
+    "Dei suporte no go-live do CloseCare e orientei lideranças. Faço a ponte entre quem usa e a área técnica.": "I supported the CloseCare go-live and guided team leads. I bridge the people who use the system and the technical team.",
+    "Suporte SaaS": "SaaS support",
+    // Escritório de agentes
+    "Escritório de agentes": "Agent office",
+    "Uma equipe de agentes,": "A team of agents,",
+    "com decisão humana.": "with a human in the loop.",
+    "Uma estrutura para tirar mais da IA com menos desperdício: agentes do Claude Code com papel, permissões e verificação próprios, uma memória compartilhada que entrega só o contexto necessário e um escritório em pixel art que mostra quem está trabalhando.": "A structure for getting more out of AI with less waste: Claude Code agents with their own role, permissions and verification, a shared memory that delivers only the context needed, and a pixel-art office that shows who is working.",
+    "agentes com ficha, permissões e verificação real": "agents with a profile, permissions and real verification",
+    "frentes, cada uma com sua sala": "workstreams, each with its own room",
+    "acertos da busca em perguntas reais": "search hits on real questions",
+    "menos contexto: ~200 a 580 tokens contra ~10 a 11 mil": "less context: ~200 to 580 tokens versus ~10,000 to 11,000",
+    "0 a 2 ms": "0 to 2 ms",
+    "por consulta na memória": "per memory query",
+    "testes automáticos do serviço e da memória": "automated tests for the service and the memory",
+    "Fluxo de um pedido": "Flow of a request",
+    "Pedido": "Request",
+    "pelo terminal, pelo escritório ou por uma rotina": "from the terminal, the office or a routine",
+    "Coordenação": "Coordination",
+    "a sessão principal entende, divide e planeja": "the main session understands, splits and plans",
+    "Especialistas": "Specialists",
+    "cada um dentro da própria ficha": "each within its own profile",
+    "Verificação": "Verification",
+    "testes conferem e segurança revisa": "tests check and security reviews",
+    "Aprovação humana": "Human approval",
+    "publicar, enviar ou fazer commit só com o meu \"sim\"": "publish, send or commit only with my \"yes\"",
+    "Notas em Markdown com origem verificável em cada registro. Decisão só vale com aprovação comprovada; o resto fica como proposta.": "Markdown notes with a verifiable source for every entry. A decision only counts with proven approval; everything else stays a proposal.",
+    "decisões vigentes ·": "active decisions ·",
+    "aprendizados": "lessons learned",
+    "Memória via MCP": "Memory via MCP",
+    "Um servidor MCP próprio entrega a memória a cada agente, com o projeto fixado pelo contexto confiável, nunca pelo modelo.": "A custom MCP server delivers the memory to each agent, with the project set by trusted context, never by the model.",
+    "projetos no inventário": "projects in the inventory",
+    "Busca FTS5 (RAG)": "FTS5 search (RAG)",
+    "Busca por texto filtrada por projeto. Na avaliação não houve falha de significado, então não precisei de busca semântica.": "Text search filtered by project. In the evaluation, no query missed because of meaning, so I didn't need semantic search.",
+    "por consulta": "per query",
+    "Banco operacional SQLite": "SQLite operational database",
+    "Pontos de retomada derivados do diário de eventos, backup com verificação de integridade e restauração.": "Resume points derived from the event log, backup with integrity checking, and restore.",
+    "testado com": "tested with",
+    "processos gravando ao mesmo tempo": "processes writing at the same time",
+    "Ganchos viram eventos": "Hooks become events",
+    "Os ganchos do Claude Code alimentam o escritório: quem é chamado vai até a mesa, digita e volta.": "Claude Code hooks feed the office: whoever is called goes to their desk, types and comes back.",
+    "salas": "rooms",
+    "Fichas e permissões": "Profiles and permissions",
+    "Ferramentas, pastas e comandos por agente. Fora da ficha é negado; o resto pede autorização e, sem resposta, é negado.": "Tools, folders and commands per agent. Anything outside the profile is denied; the rest asks for authorization and, with no answer, is denied.",
+    "sem resposta em": "no answer in",
+    ", negado": ", denied",
+    "Consumo e economia de tokens": "Token usage and savings",
+    "Painel lê os registros do Claude Code e do Codex. economia-tokens faz o relatório diário; laboratorio testa novas economias.": "A dashboard reads the Claude Code and Codex logs. economia-tokens produces the daily report; laboratorio tests new ways to save.",
+    "placar ao vivo na sala de Otimização": "live scoreboard in the Optimization room",
+    "Rotinas: saúde e treino": "Routines: health and training",
+    "sentinela confere serviços, repositórios e sites. curadoria e instrucao trazem novidades e propõem treinos para eu aprovar.": "sentinela checks services, repositories and sites. curadoria and instrucao bring in news and propose training for me to approve.",
+    "sentinela às": "sentinela at",
+    "e": "and",
+    "Escritório de agentes em pixel art, visto de cima: recepção, corredor e salas de cada frente com pessoas trabalhando": "Pixel-art agent office seen from above: reception, hallway and a room for each workstream, with people working",
+    "Modo demonstração · pessoas e salas desenhadas por código, em Phaser": "Demo mode · people and rooms drawn in code, in Phaser",
+    "O modelo é aberto:": "The model is open:",
+    "Monte a sua própria equipe de agentes do Claude Code, com fichas, permissões aprovadas por você e o escritório em pixel art. 8 papéis, 39 testes, licença MIT.": "Build your own team of Claude Code agents, with profiles, permissions approved by you and the pixel-art office. 8 roles, 39 tests, MIT license.",
+    "Ver no GitHub": "View on GitHub",
+    // Código aberto
+    "Código aberto": "Open source",
+    "Código que já": "Code that already",
+    "roda em produção.": "runs in production.",
+    "Versões anonimizadas de projetos em uso, abertas no GitHub sob licença MIT. Sem dados, nomes ou endereços reais: só a arquitetura e o código.": "Anonymized versions of projects in use, open on GitHub under the MIT license. No real data, names or addresses: just the architecture and the code.",
+    "CÓDIGO ABERTO · MIT": "OPEN SOURCE · MIT",
+    "Aplicação web para movimentações de cargos e salários: um registro por caso, mesa de análise com memória de cálculo, filas por área e oito perfis de acesso com restrição por campo.": "Web application for job and compensation changes: one record per case, an analysis desk with a calculation trail, queues per area and eight access profiles with field-level restrictions.",
+    "Linguagem": "Language",
+    "Testes": "Tests",
+    "Dependências": "Dependencies",
+    "Nenhuma": "None",
+    "Esteira em Google Sheets que leva cada caso do formulário às centrais SESMT, PCO e ADP: fila durável, chave por CPF, repasse com exceção registrada e diagnósticos só de leitura.": "Pipeline in Google Sheets that takes each case from the form to the SESMT, PCO and ADP service centers: durable queue, records keyed by CPF (Brazilian tax ID), handoff with logged exceptions and read-only diagnostics.",
+    "Módulos": "Modules",
+    "Funções": "Functions",
+    "Modelo neutro para orquestrar uma equipe de agentes do Claude Code: servidor MCP que submete cada permissão à aprovação, ganchos que observam as sessões do terminal, diário de eventos com métricas de desempenho, acesso remoto pareado e um escritório em pixel art.": "Neutral template for orchestrating a team of Claude Code agents: an MCP server that puts every permission through approval, hooks that watch terminal sessions, an event log with performance metrics, paired remote access and a pixel-art office.",
+    // Experiência
+    "Do atendimento": "From customer service",
+    "à automação.": "to automation.",
+    "Logo do Grupo GR": "Grupo GR logo",
+    "2026 · atual": "2026 · present",
+    "Suporte a sistemas e automação": "Systems support and automation",
+    "Criei uma esteira em Apps Script que leva cada caso até SESMT, PCO e ADP sem perder nenhum. Está": "I built a pipeline in Apps Script that takes each case through to SESMT, PCO and ADP without losing any. It is",
+    "Desenhei a plataforma de movimentações: um registro por caso, filas por área, oito perfis de acesso e": "I designed the job-change platform: one record per case, queues per area, eight access profiles and",
+    "testes.": "tests.",
+    "Na migração para a Gupy, li a API e o JSON e montei painéis. Foram": "During the migration to Gupy, I read the API and JSON and built dashboards. That was",
+    "candidaturas processadas em 20 dias.": "applications processed in 20 days.",
+    "No fluxo de validação acompanhado,": "In the monitored validation flow,",
+    "de mais de 5 mil documentos passaram sem revisão manual, cerca de": "of more than 5,000 documents passed without manual review, about",
+    "poupadas.": "saved.",
+    "Mantenho painéis de prazos e SLAs no Looker Studio.": "I maintain deadline and SLA dashboards in Looker Studio.",
+    "Setor comercial": "Sales department",
+    "Atendimento e vendas no varejo": "Customer service and retail sales",
+    "Passei pelo atendimento e pelas vendas em grandes redes de varejo e farmácia. Ali treinei comunicação clara, venda e negociação com o cliente, visão do negócio e a operação dos sistemas de loja e de CRM no dia a dia.": "I worked in customer service and sales at large retail and pharmacy chains. There I practiced clear communication, selling and negotiating with customers, business sense, and day-to-day use of store and CRM systems.",
+    "Empresas: Pernambucanas, RD Saúde e Ultrafarma": "Companies: Pernambucanas, RD Saúde and Ultrafarma",
+    "Logo do Mackenzie": "Mackenzie logo",
+    "campus Higienópolis, SP": "Higienópolis campus, SP",
+    "Administração": "Administration",
+    "Rotinas administrativas e apoio logístico no campus.": "Administrative routines and logistics support on campus.",
+    "Automações em Excel para o trabalho do dia a dia da equipe.": "Excel automations for the team's day-to-day work.",
+    "Gestão de projetos e de infraestrutura dentro do campus de Higienópolis.": "Project and infrastructure management on the Higienópolis campus.",
+    "Formação": "Education",
+    "Logo da Universidade Cruzeiro do Sul": "Universidade Cruzeiro do Sul logo",
+    "Análise e Desenvolvimento de Sistemas": "Systems Analysis and Development",
+    "previsão em 2028": "expected 2028",
+    "Logo da Etec Itaquera II e do Centro Paula Souza": "Etec Itaquera II and Centro Paula Souza logo",
+    "Técnico em Administração": "Technical diploma in Business Administration",
+    "concluído em 2023": "completed in 2023",
+    "Cursos": "Courses",
+    "Logo do Claude": "Claude logo",
+    "Claude Academy, da Anthropic": "Claude Academy, by Anthropic",
+    "concluído em 2026": "completed in 2026",
+    "Logo da OpenAI": "OpenAI logo",
+    "Competências": "Skills",
+    "Automação": "Automation",
+    "Dados": "Data",
+    "IA": "AI",
+    "API e JSON": "API and JSON",
+    "SQL, em estudo": "SQL (learning)",
+    "Agentes do Claude Code": "Claude Code agents",
+    "RAG local": "Local RAG",
+    // Skills e contato
+    "Skills e agentes para o Claude Code.": "Skills and agents for Claude Code.",
+    "Estou preparando os que uso no dia a dia para abrir em repositório.": "I'm preparing the ones I use day to day to release as open source.",
+    "em desenvolvimento": "in development",
+    "Vamos": "Let's",
+    "conversar?": "talk?",
+    "Busco vagas em desenvolvimento de software, automação com agentes de IA e integrações. Aceito oportunidades fora do Brasil com apoio para visto e mudança.": "I'm looking for roles in software development, automation with AI agents and integrations. I'm open to opportunities outside Brazil with visa and relocation support.",
+    "Currículo PT": "Résumé PT",
+    "CV EN": "Résumé EN",
+    "E-mail": "Email",
+    "Voltar ao início": "Back to top",
+    // Metadados
+    "guifonseca.dev, o portfólio de Guilherme Fonseca: automação de processos, agentes de IA, dados e integrações.": "guifonseca.dev, the portfolio of Guilherme Fonseca: process automation, AI agents, data and integrations."
+  };
+  const mailStatus = document.getElementById('copy-status');
+  const mailLabel = document.getElementById('copy-label');
+  const mailIco = document.getElementById('copy-ico');
+  const langBtn = document.getElementById('lang-btn');
+  const langTxt = document.getElementById('lang-txt');
+  const descMeta = document.querySelector('meta[name="description"]');
+  const pageTitle = document.title, pageDesc = descMeta ? descMeta.content : '';
+  let lang = 'pt', copyState = '';
+  const L = s => (lang === 'en' && EN[s]) || s;
+  const tr = s => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s); const t = EN[m[2]]; return t ? m[1] + t + m[3] : s; };
+  // Guarda os originais em português para voltar sem recarregar.
+  const skip = '.site,script,style,#copy-label,#copy-status,#lang-btn,#theme-btn';
+  const texts = [], attrs = [];
+  for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) {
+    const n = w.currentNode;
+    if (/\S/.test(n.nodeValue) && !n.parentElement.closest(skip)) texts.push([n, n.nodeValue]);
+  }
+  document.querySelectorAll('[aria-label],[alt]').forEach(el => {
+    if (el.closest('.site') || el.id === 'theme-btn' || el.id === 'lang-btn') return;
+    ['aria-label', 'alt'].forEach(a => { const v = el.getAttribute(a); if (v) attrs.push([el, a, v]); });
+  });
+  const paintCopy = () => {
+    mailStatus.textContent = copyState === 'ok' ? L('E-mail copiado.') : copyState ? L('Texto selecionado. Use Ctrl+C.') : '';
+    mailLabel.textContent = L(copyState === 'ok' ? 'Copiado' : 'Copiar');
+    mailIco.setAttribute('href', copyState === 'ok' ? '#i-check' : '#i-copy');
+  };
+  const applyLang = () => {
+    const en = lang === 'en';
+    texts.forEach(([n, o]) => { n.nodeValue = en ? tr(o) : o; });
+    attrs.forEach(([el, a, o]) => el.setAttribute(a, en ? tr(o) : o));
+    root.lang = en ? 'en' : 'pt-BR';
+    document.title = pageTitle;
+    if (descMeta) descMeta.content = en ? tr(pageDesc) : pageDesc;
+    langTxt.textContent = en ? 'PT' : 'EN';
+    langBtn.setAttribute('aria-label', en ? L('Mudar o idioma para inglês') : 'Mudar o idioma para inglês');
+    paint(); paintCopy();
+  };
+  langBtn.addEventListener('click', () => {
+    lang = lang === 'en' ? 'pt' : 'en';
+    try { localStorage.setItem('gf-lang', lang); } catch (e) {}
+    applyLang();
+  });
+  // Escolha inicial: ?lang= na URL, depois a salva, depois o idioma do navegador. Aplica antes da revelação e da digitação.
+  let saved = null; try { saved = localStorage.getItem('gf-lang'); } catch (e) {}
+  const qLang = new URLSearchParams(location.search).get('lang');
+  lang = (qLang === 'en' || qLang === 'pt') ? qLang
+    : (saved === 'en' || saved === 'pt') ? saved
+    : ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+  applyLang();
 
   // Nome em digitação. Sem JS ou com menos movimento, ele já aparece inteiro.
   const typed = [...document.querySelectorAll('.site .type')];
@@ -859,19 +1122,16 @@ a.row:hover .go{color:var(--accent);transform:translate(2px,-2px)}
   // Copiar e-mail: clipboard dentro do clique, com seleção do texto como reserva.
   const copyBtn = document.getElementById('copy-mail');
   const addr = document.getElementById('mail-addr');
-  const status = document.getElementById('copy-status');
-  const label = document.getElementById('copy-label');
-  const cico = document.getElementById('copy-ico');
   const selectAddr = () => { const r = document.createRange(); r.selectNodeContents(addr); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-  const done = (ok, msg) => {
-    status.textContent = msg; label.textContent = ok ? 'Copiado' : 'Copiar'; cico.setAttribute('href', ok ? '#i-check' : '#i-copy');
-    clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => { status.textContent = ''; label.textContent = 'Copiar'; cico.setAttribute('href', '#i-copy'); }, 2400);
+  const done = ok => {
+    copyState = ok ? 'ok' : 'sel'; paintCopy();
+    clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => { copyState = ''; paintCopy(); }, 2400);
   };
   copyBtn.addEventListener('click', () => {
     const text = addr.textContent.trim();
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => done(true, 'E-mail copiado.'), () => { selectAddr(); done(false, 'Texto selecionado. Use Ctrl+C.'); });
-    } else { selectAddr(); done(false, 'Texto selecionado. Use Ctrl+C.'); }
+      navigator.clipboard.writeText(text).then(() => done(true), () => { selectAddr(); done(false); });
+    } else { selectAddr(); done(false); }
   });
 
   // Botões de forma: marcam o estado e avisam o holo.js por evento.
